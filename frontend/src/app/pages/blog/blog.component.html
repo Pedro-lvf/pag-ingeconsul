@@ -1,0 +1,296 @@
+<!-- CARRUSEL: PUBLICACIONES RECIENTES -->
+<section class="carousel-section recent-posts-section" (mouseenter)="pauseAutoSlide()" (mouseleave)="resumeAutoSlide()">
+  <div class="container relative z-10">
+    <div class="section-header">
+      <h2 class="section-title">Publicaciones <span class="text-gradient">Recientes</span></h2>
+      <div class="carousel-controls">
+        <button class="carousel-nav-btn" (click)="prevRecent()" [disabled]="recentPosts.length <= itemsPerView || recentIndex === 0" aria-label="Anterior">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="carousel-nav-btn" (click)="nextRecent()" [disabled]="recentPosts.length <= itemsPerView || recentIndex >= recentPosts.length - itemsPerView" aria-label="Siguiente">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+    
+    <div class="carousel-viewport">
+      <div class="carousel-track" [style.transform]="'translateX(' + (-recentIndex * (100 / itemsPerView)) + '%)'">
+        @for (post of recentPosts; track post.id; let i = $index) {
+          <article class="carousel-card glass-panel" [ngClass]="'blog-gradient-' + ((i % 7) + 1)" (click)="selectPost(post)">
+            <div class="card-left">
+              <img [src]="post.image" [alt]="post.title" loading="lazy">
+            </div>
+            <div class="card-right">
+              <span class="post-date text-white">{{ post.date }}</span>
+              <h3 class="post-title"><span class="text-hover clickable">{{ post.title }}</span></h3>
+              <div class="post-tags">
+                @for (tag of post.tags; track tag) {
+                  <span class="tag-pill">{{ tag }}</span>
+                }
+              </div>
+              <div class="post-read-time">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>{{ post.readTime }}</span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LÍNEA DIVISORIA ENTRE CARRUSELES -->
+<div class="carousel-divider"></div>
+
+<!-- CARRUSEL: PUBLICACIONES POPULARES -->
+<section class="carousel-section popular-posts-section" (mouseenter)="pauseAutoSlide()" (mouseleave)="resumeAutoSlide()">
+  <div class="container relative z-10">
+    <div class="section-header">
+      <h2 class="section-title">Publicaciones <span class="text-gradient">Populares</span></h2>
+      <div class="carousel-controls">
+        <button class="carousel-nav-btn" (click)="prevPopular()" [disabled]="popularPosts.length <= itemsPerView || popularIndex === 0" aria-label="Anterior">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="carousel-nav-btn" (click)="nextPopular()" [disabled]="popularPosts.length <= itemsPerView || popularIndex >= popularPosts.length - itemsPerView" aria-label="Siguiente">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+    
+    <div class="carousel-viewport">
+      <div class="carousel-track" [style.transform]="'translateX(' + (-popularIndex * (100 / itemsPerView)) + '%)'">
+        @for (post of popularPosts; track post.id; let i = $index) {
+          <article class="carousel-card glass-panel" [ngClass]="'blog-gradient-' + ((i % 7) + 1)" (click)="selectPost(post)">
+            <div class="card-left">
+              <img [src]="post.image" [alt]="post.title" loading="lazy">
+            </div>
+            <div class="card-right">
+              <span class="post-date text-white">{{ post.date }}</span>
+              <h3 class="post-title"><span class="text-hover clickable">{{ post.title }}</span></h3>
+              <div class="post-tags">
+                @for (tag of post.tags; track tag) {
+                  <span class="tag-pill">{{ tag }}</span>
+                }
+              </div>
+              <div class="post-read-time">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>{{ post.readTime }}</span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORADOR DE ARTÍCULOS DINÁMICO -->
+<div #explorerSection class="blog-explorer-container relative">
+  <div class="blob orange-blob"></div>
+  
+  <div class="container">
+          <!-- Filtros superiores -->
+    <div class="filter-box-outline">
+      <div class="filters-bar-top">
+        <div class="dropdown-group">
+          <div class="filter-dropdown">
+            <label>Categorías</label>
+            <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+              <option value="Todas">Todas</option>
+              @for (cat of allCategories; track cat) {
+                @if (cat !== 'Todas') {
+                  <option [value]="cat">{{ cat }}</option>
+                }
+              }
+            </select>
+          </div>
+          <div class="filter-dropdown">
+            <label>Etiquetas</label>
+            <select [(ngModel)]="selectedTag" (change)="applyFilters()">
+              <option value="Todas">Todas</option>
+              @for (tag of allTags; track tag) {
+                @if (tag !== 'Todas') {
+                  <option [value]="tag">{{ tag }}</option>
+                }
+              }
+            </select>
+          </div>
+          <div class="filter-dropdown">
+            <label>Autor(es)</label>
+            <select [(ngModel)]="selectedAuthor" (change)="applyFilters()">
+              <option value="Todos">Todos</option>
+              @for (auth of allAuthors; track auth) {
+                @if (auth !== 'Todos' && auth !== 'Todas') {
+                  <option [value]="auth">{{ auth }}</option>
+                }
+              }
+            </select>
+          </div>
+          <div class="results-summary-inline">
+            <span>Mostrando {{ startResult }}-{{ endResult }} de {{ allPosts.length }} resultados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="explorer-layout">
+      <!-- Sidebar (20%) -->
+      <aside class="explorer-sidebar">
+        <div class="search-box-container">
+          <h4>Buscar</h4>
+          <div class="search-input-wrapper">
+            <input type="text" [(ngModel)]="searchQuery" (input)="applyFilters()" placeholder="Ej: ISO 9001, IA...">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+        </div>
+
+        <div class="categories-list-box">
+          <h4>Categorías</h4>
+          <ul class="category-links">
+            <li [class.active]="selectedCategory === 'Todas'" (click)="selectedCategory = 'Todas'; applyFilters()">Todas</li>
+            @for (cat of allCategories; track cat) {
+              @if (cat !== 'Todas') {
+                <li [class.active]="selectedCategory === cat" (click)="selectedCategory = cat; applyFilters()">{{ cat }}</li>
+              }
+            }
+          </ul>
+        </div>
+
+        <div class="date-filters-box">
+          <h4>Fecha de Publicación</h4>
+          <div class="date-options">
+            <label class="radio-option">
+              <input type="radio" name="dateMode" value="dia" [(ngModel)]="filterMode" (change)="applyFilters()"> Día
+            </label>
+            @if (filterMode === 'dia') {
+              <div class="date-input-group slide-in">
+                <input type="date" [(ngModel)]="selectedDate" (change)="applyFilters()">
+              </div>
+            }
+
+            <label class="radio-option">
+              <input type="radio" name="dateMode" value="periodo" [(ngModel)]="filterMode" (change)="applyFilters()"> Periodo
+            </label>
+            @if (filterMode === 'periodo') {
+              <div class="date-input-group slide-in">
+                <small>Desde:</small>
+                <input type="date" [(ngModel)]="dateFrom" (change)="applyFilters()">
+                <small>Hasta:</small>
+                <input type="date" [(ngModel)]="dateTo" (change)="applyFilters()">
+              </div>
+            }
+            
+            <button class="btn-text" (click)="resetFilters()">Limpiar Filtros</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Grilla de Resultados (80%) -->
+      <main class="explorer-main">
+        <div class="results-grid">
+          @for (post of filteredPosts; track post.id; let i = $index) {
+                        <article class="carousel-card glass-panel grid-card" [ngClass]="'blog-gradient-' + ((i % 7) + 1)" (click)="selectPost(post)">
+              <div class="card-left">
+                <img [src]="post.image" [alt]="post.title" loading="lazy">
+              </div>
+              <div class="card-right">
+                <span class="post-date text-white">{{ post.date }}</span>
+                <h3 class="post-title"><span class="text-hover">{{ post.title }}</span></h3>
+                <div class="post-tags">
+                  @for (tag of post.tags; track tag) {
+                    <span class="tag-pill">{{ tag }}</span>
+                  }
+                </div>
+                <div class="post-read-time">
+                  <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  <span>{{ post.readTime }}</span>
+                </div>
+              </div>
+            </article>
+          }
+          @if (filteredPosts.length === 0) {
+            <div class="no-results glass-panel">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <p>No se encontraron artículos que coincidan con los criterios.</p>
+              <button class="btn-primary" (click)="resetFilters()">Ver todos los artículos</button>
+            </div>
+          }
+        </div>
+        
+        <!-- CONTENEDOR DE EXPANSIÓN DE ARTÍCULO (Tipo Servicios) -->
+        <div #articleDetail class="article-expansion-detail" *ngIf="activePost">
+          <div class="expansion-content glass-panel relative">
+            
+            <!-- Inyección dinámica según el slug -->
+            <div class="article-body-render">
+              <ng-container [ngSwitch]="activePost.slug">
+                <app-post-iso-automatizaciones *ngSwitchCase="'automatizaciones-certificacion-calidad-iso-9001-14001-45001'"></app-post-iso-automatizaciones>
+                <app-post-end-fibra *ngSwitchCase="'metodos-end-estructuras-aeronauticas-fibra-carbono'"></app-post-end-fibra>
+                <app-post-agentes-ia *ngSwitchCase="'agentes-ia-consultoria-industrial-ingenieria'"></app-post-agentes-ia>
+                <app-blog-post *ngSwitchDefault></app-blog-post>
+              </ng-container>
+            </div>
+
+            <!-- Franja Inferior de Cierre -->
+            <div class="detail-close-bar" (click)="closePost()">
+              ▲ Cerrar el artículo de {{ activePost.title }}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN NEWSLETTER (BOLETÍN TÉCNICO REFACTURADO) -->
+<section class="newsletter-full-band">
+  <div class="container">
+    <div class="newsletter-content glass-panel">
+      <div class="newsletter-stack">
+        <h2 class="section-title">Suscríbete a nuestro <span class="text-gradient">Boletín Técnico</span></h2>
+        <p class="line-2">Mantente actualizado con las últimas novedades técnicas, normativas y soluciones de ingeniería.</p>
+        
+        <form class="newsletter-modern-form" (submit)="$event.preventDefault(); submitNewsletter()">
+          <!-- Línea 3: Textbox -->
+          <div class="form-group line-3 custom-email-group">
+            <label for="newsletter-email">Correo electrónico <span class="required-star">*</span></label>
+            <input type="email" id="newsletter-email" [(ngModel)]="newsletterEmail" name="email" required>
+          </div>
+
+          <!-- Línea 4: Checkbox -->
+          <div class="form-group line-4">
+            <div class="checkbox-and-footer">
+              <div class="custom-checkbox nowrap-checkbox">
+                <input type="checkbox" id="newsletter-consent" [(ngModel)]="newsletterConsent" name="consent" required>
+                <label for="newsletter-consent">
+                  Acepto recibir el boletín técnico y acepto la política de privacidad.<span class="required-star">*</span>
+                </label>
+              </div>
+              <p class="form-footer">* Campos obligatorios</p>
+            </div>
+          </div>
+
+          <!-- Línea 5: reCAPTCHA Básico -->
+          <div class="form-group line-5">
+            <div class="captcha-mockup" [class.passed]="reCaptchaPassed">
+              <input type="checkbox" id="captcha-check" [(ngModel)]="reCaptchaPassed" name="captcha">
+              <label for="captcha-check">No soy un robot</label>
+              <div class="recaptcha-logo">
+                <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" alt="reCAPTCHA">
+                <span>reCAPTCHA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Línea 6: Botón Submit -->
+          <div class="form-group line-6">
+            <button type="submit" class="cta-btn-style" [disabled]="!isNewsletterValid">
+              Suscribirme
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

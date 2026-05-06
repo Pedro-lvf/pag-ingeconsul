@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e3f2fd"/>
+      <stop offset="100%" style="stop-color:#1565c0"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#90caf9;stop-opacity:0.3"/>
+    </linearGradient>
+    <radialGradient id="dropGrad" cx="40%" cy="30%">
+      <stop offset="0%" style="stop-color:#e3f2fd"/>
+      <stop offset="100%" style="stop-color:#0288d1"/>
+    </radialGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fff;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#fff;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Window frame / crystal -->
+  <rect x="12" y="8" width="76" height="64" rx="6" fill="url(#glassGrad)" stroke="#90caf9" stroke-width="2" opacity="0.9"/>
+  <!-- Window cross bars -->
+  <line x1="50" y1="8" x2="50" y2="72" stroke="#64b5f6" stroke-width="1.5" opacity="0.5"/>
+  <line x1="12" y1="40" x2="88" y2="40" stroke="#64b5f6" stroke-width="1.5" opacity="0.5"/>
+  <!-- Glass shine top-left -->
+  <rect x="16" y="12" width="30" height="25" rx="4" fill="url(#shineGrad)" opacity="0.5"/>
+
+  <!-- Outside scene through window (sky + sun) -->
+  <circle cx="72" cy="26" r="10" fill="#FFD700" opacity="0.7"/>
+  <!-- Rays -->
+  <line x1="72" y1="13" x2="72" y2="10" stroke="#FFD700" stroke-width="1.5" opacity="0.6"/>
+  <line x1="80" y1="18" x2="82" y2="16" stroke="#FFD700" stroke-width="1.5" opacity="0.6"/>
+  <line x1="83" y1="26" x2="86" y2="26" stroke="#FFD700" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Large water drop (center-bottom of window) -->
+  <path d="M50 55 Q43 42 50 30 Q57 42 50 55 Z" fill="url(#dropGrad)" opacity="0.95"/>
+  <!-- Drop highlight -->
+  <ellipse cx="46" cy="38" rx="2.5" ry="5" fill="#fff" opacity="0.6" transform="rotate(-15 46 38)"/>
+
+  <!-- Ripples below -->
+  <ellipse cx="50" cy="80" rx="20" ry="5"  fill="none" stroke="#64b5f6" stroke-width="1.5" opacity="0.6"/>
+  <ellipse cx="50" cy="80" rx="28" ry="7"  fill="none" stroke="#90caf9" stroke-width="1"   opacity="0.4"/>
+  <ellipse cx="50" cy="80" rx="36" ry="9"  fill="none" stroke="#bbdefb" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Transparency text hint: small open eye -->
+  <path d="M28 24 Q38 17 48 24 Q38 31 28 24 Z" stroke="#1565c0" stroke-width="1.2" opacity="0.5"/>
+  <circle cx="38" cy="24" r="4" fill="#0288d1" opacity="0.4"/>
+</svg>

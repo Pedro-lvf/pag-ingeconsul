@@ -1,0 +1,108 @@
+.page-header {
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+    padding: 6rem 0 3rem;
+    border-bottom: 1px solid var(--border-color);
+    
+    .title {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-family: var(--font-heading);
+        @media (min-width: 768px) { font-size: 4rem; }
+    }
+    
+    .subtitle {
+        font-size: 1.15rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @media (min-width: 1024px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.about-content {
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .lead-text {
+        font-size: 1.15rem;
+        color: var(--text-primary);
+        line-height: 1.7;
+        margin-bottom: 1rem;
+    }
+
+    .body-text {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+    }
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+        font-weight: 500;
+        font-size: 1.05rem;
+        color: var(--text-primary);
+    }
+
+    .icon-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(12, 211, 247, 0.15);
+        color: var(--brand-cyan);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.glass-panel {
+    background: rgba(18, 18, 20, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    
+    h3 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    p {
+        color: var(--text-secondary);
+        line-height: 1.7;
+        font-size: 1.05rem;
+    }
+
+    .separator {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        margin: 2.5rem 0;
+    }
+}
+
+/* Utilities */
+.relative { position: relative; }
+.overflow-hidden { overflow: hidden; }
+.z-10 { z-index: 10; }

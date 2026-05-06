@@ -1,0 +1,72 @@
+<header class="app-header" [class.scrolled]="isScrolled">
+  <div class="container header-container">
+    
+    <!-- Logo SVG Inyectado -->
+    <a routerLink="/" class="brand">
+      <img src="assets/logo-horizontal.svg" alt="Inge Consult" class="brand-logo">
+    </a>
+
+    <!-- Navegación de Escritorio (Desktop) -->
+    <nav class="desktop-nav">
+      <ul class="nav-list">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">INICIO</a></li>
+        <li>
+          <a routerLink="/servicios" routerLinkActive="active" class="nav-link">SERVICIOS</a>
+        </li>
+        <li><a routerLink="/productos" routerLinkActive="active" class="nav-link">PRODUCTOS</a></li>
+        <li>
+          <a routerLink="/academia" routerLinkActive="active" class="nav-link">CURSOS</a>
+        </li>
+        <li><a routerLink="/blog" routerLinkActive="active" class="nav-link">BLOG</a></li>
+      </ul>
+    </nav>
+
+    <!-- Acciones (Lupa, Idioma, Botón de Contacto Dorado) -->
+    <div class="header-actions">
+      <!-- Input de búsqueda deslizable -->
+      <div class="search-box" [class.active]="isSearchOpen">
+        <input 
+          type="text" 
+          placeholder="Buscar cursos, normativas..."
+          (blur)="onSearchBlur()"
+          (keyup.enter)="onSearchEnter($event)"
+        >
+      </div>
+
+      <!-- Icono de Búsqueda conectada a lógica TS -->
+      <button class="icon-btn search-btn" aria-label="Buscar" (click)="toggleSearch()">
+         <!-- Lupa con Perfil/Ícono dentro según la imagen enviada -->
+         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+
+      <!-- Selector de Idioma (No funcional, puramente mock visual por ahora) -->
+      <div class="dropdown lang-selector">
+        <button class="lang-btn">ES <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+      </div>
+
+      <!-- Botón de Llamada a la Acción (Presupuestos Leads) -->
+      <a routerLink="/contact" class="btn-gold dropdown">
+        CONTÁCTANOS
+      </a>
+
+      <!-- Menú de Hamburguesa para Celulares responsive -->
+      <button class="mobile-toggle" (click)="toggleMobileMenu()" aria-label="Abrir Menú">
+        <svg *ngIf="!isMobileMenuOpen" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <svg *ngIf="isMobileMenuOpen" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Desplegable en Celulares (Responsiveness nativo) -->
+  <div class="mobile-nav" [class.open]="isMobileMenuOpen">
+    <ul class="mobile-nav-list">
+      <li><a routerLink="/" (click)="toggleMobileMenu()">INICIO</a></li>
+      <li><a routerLink="/servicios" (click)="toggleMobileMenu()">SERVICIOS</a></li>
+      <li><a routerLink="/productos" (click)="toggleMobileMenu()">PRODUCTOS</a></li>
+      <li><a routerLink="/academia" (click)="toggleMobileMenu()">CURSOS</a></li>
+      <li><a routerLink="/blog" (click)="toggleMobileMenu()">BLOG</a></li>
+      <li><a routerLink="/contact" class="text-gold" (click)="toggleMobileMenu()">CONTÁCTANOS</a></li>
+    </ul>
+  </div>
+</header>

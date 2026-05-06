@@ -1,0 +1,770 @@
+.academia-page {
+    background: radial-gradient(circle at top right, #0a1c3d 0%, #050a14 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   SECCIÓN: CARRUSEL DE DIFERENCIADORES
+   ========================================================================== */
+.feature-carousel-section {
+    padding: 40px 0 60px;
+    text-align: center;
+    position: relative;
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #fff 0%, #007bff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 20%;
+        width: 60%;
+        height: 4px;
+        background: linear-gradient(90deg, transparent, #007bff, transparent);
+        border-radius: 2px;
+    }
+}
+
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-top: 40px;
+}
+
+.spheres-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.sphere-item {
+    position: absolute;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1;
+
+    .sphere-label {
+        font-family: var(--font-heading);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+        transition: all 0.5s ease;
+        white-space: nowrap;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    .sphere-outer {
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .sphere-inner {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .sphere-icon {
+        color: rgba(255, 255, 255, 0.9);
+        transition: all 0.5s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        svg {
+            width: 50px;
+            height: 50px;
+        }
+    }
+
+    .sphere-desc {
+        margin-top: 15px;
+        max-width: 240px;
+        animation: fadeIn 0.5s forwards;
+        p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+    }
+
+    /* --- POSICIONAMIENTO Y ESCALADO (3 NIVELES) --- */
+
+    /* Activa (Centro) */
+    &.pos-0 {
+        z-index: 10;
+        transform: translateX(0) scale(1.2);
+        opacity: 1;
+
+        .sphere-outer {
+            width: 308px;
+            height: 308px;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 210, 255, 0.15) 0%, rgba(4, 39, 61, 0.9) 100%);
+            border-color: rgba(0, 210, 255, 0.3);
+            box-shadow: 0 0 80px rgba(0, 210, 255, 0.25), inset 0 0 30px rgba(0, 210, 255, 0.1);
+        }
+
+        .sphere-label {
+            color: #00d2ff;
+            font-size: 1.2rem;
+            transform: translateY(-10px);
+            opacity: 1;
+            white-space: nowrap;
+        }
+
+        .sphere-icon {
+            transform: scale(1.3) translateY(-10px);
+            color: #00d2ff;
+            svg {
+                width: 60px;
+                height: 60px;
+                filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.5));
+            }
+        }
+    }
+
+    /* Lados (Inmediatos) */
+    &.pos-1, &.pos--1 {
+        z-index: 5;
+        opacity: 0.7;
+
+        .sphere-outer {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .sphere-icon svg {
+            width: 36px;
+            height: 36px;
+        }
+    }
+
+    &.pos-1  { transform: translateX(390px) scale(0.85); }
+    &.pos--1 { transform: translateX(-390px) scale(0.85); }
+
+    /* Extremos (Alejados) */
+    &.pos-2, &.pos--2 {
+        z-index: 2;
+        opacity: 0.4;
+
+        .sphere-outer {
+            width: 120px;
+            height: 120px;
+        }
+    }
+
+    &.pos-2  { transform: translateX(565px) scale(0.6); }
+    &.pos--2 { transform: translateX(-565px) scale(0.6); }
+}
+
+/* --- BOTONES DE NAVEGACIÓN --- */
+.nav-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(4, 39, 61, 0.6);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 100;
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    backdrop-filter: blur(5px);
+
+    &.prev { left: 30px; }
+    &.next { right: 30px; }
+
+    svg { width: 22px; height: 22px; transition: transform 0.3s ease; }
+
+    &:hover {
+        background: rgba(0, 210, 255, 0.2);
+        border-color: #00d2ff;
+        box-shadow: 0 0 25px rgba(0, 210, 255, 0.4);
+        transform: translateY(-50%) scale(1.15);
+
+        &.prev svg { transform: translateX(-3px); }
+        &.next svg { transform: translateX(3px); }
+    }
+
+    &:active { transform: translateY(-50%) scale(0.95); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   SECCIÓN: CUERPO PRINCIPAL DE ACADEMIA (Nuestros Cursos)
+   ========================================================================== */
+.academia-main-content {
+    margin-top: 40px;
+    background: linear-gradient(135deg, #04273D 0%, #02111D 100%);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 80px;
+}
+
+.page-intro {
+    padding: 40px 0 0;
+    text-align: center;
+
+    .intro-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px;
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            display: inline-block;
+            background: linear-gradient(135deg, #fff 0%, #00d2ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -15px;
+                left: 20%;
+                width: 60%;
+                height: 4px;
+                background: linear-gradient(90deg, transparent, #00d2ff, transparent);
+                border-radius: 2px;
+            }
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            margin-top: 30px;
+            line-height: 1.6;
+        }
+    }
+}
+
+/* ==========================================================================
+   CUADRÍCULA DE CURSOS
+   ========================================================================== */
+.master-grid-container {
+    padding: 3rem 2rem 40px;
+
+    .grid-wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 0;
+    }
+}
+
+/* ==========================================================================
+   NUEVA FICHA DE CURSO
+   ========================================================================== */
+.course-card-new {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1),
+                box-shadow 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    min-height: 137px;
+    flex: 1 1 380px;
+    max-width: 440px;
+
+    &.group-card-wide {
+        flex: 1 1 580px;
+        max-width: 660px;
+    }
+
+    &:hover {
+        transform: translateY(-10px) scale(1.01);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255,255,255,0.06);
+
+        .instructor-photo {
+            transform: scale(1.04);
+        }
+
+        .category-chip {
+            letter-spacing: 3px;
+        }
+    }
+
+    /* ── PALETA DE DEGRADADOS (de superior-derecha a inferior-izquierda) ── */
+    &.gradient-1 { background: linear-gradient(135deg, #3A7BD5 0%, #1D4C94 100%); }
+    &.gradient-2 { background: linear-gradient(135deg, #48CAE4 0%, #0070C0 100%); }
+    &.gradient-3 { background: linear-gradient(135deg, #126E82 0%, #073846 100%); }
+    &.gradient-4 { background: linear-gradient(135deg, #283D70 0%, #0B1433 100%); }
+    &.gradient-5 { background: linear-gradient(135deg, #17B2B2 0%, #0A6971 100%); }
+    &.gradient-6 { background: linear-gradient(135deg, #1B5DA0 0%, #082E53 100%); }
+    &.gradient-7 { background: linear-gradient(135deg, #E85D04 0%, #BC320D 100%); }
+    &.gradient-8 { background: linear-gradient(135deg, #80B918 0%, #379B41 100%); }
+}
+
+/* ── HEADER: Logo + Tagline | Categoría ── */
+.card-header-new {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px 16px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 10px;
+
+    .brand-block {
+        display: flex;
+        flex-direction: column;   /* logo arriba, texto abajo */
+        align-items: flex-start;
+        gap: 4px;
+        flex: 1;
+        min-width: 0;
+
+        .brand-logo {
+            height: 38px;
+            width: auto;
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+        }
+
+        .brand-tagline {
+            font-family: 'Outfit', 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;   /* negrita */
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.25;
+            letter-spacing: 0.1px;
+            white-space: nowrap;
+        }
+    }
+
+    .category-chip {
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+        font-family: var(--font-heading);
+        font-size: 0.55rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        padding: 4px 10px;
+        border-radius: 5px;
+        white-space: nowrap;
+        align-self: flex-start;
+        margin-top: 2px;
+        transition: letter-spacing 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+}
+
+/* ── BODY: Foto Instructor | Detalles ── */
+.card-body-new {
+    display: flex;
+    flex: 1;
+    padding: 0;
+    min-height: 106px;
+
+    /* Columna izquierda – foto del instructor (reducida 40%: 45% → 27%) */
+    .instructor-photo-col {
+        width: 27%;
+        flex-shrink: 0;
+        position: relative;
+        overflow: hidden;
+
+        .instructor-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        /* Viñeta lateral sutil */
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 60%, rgba(0,0,0,0.25) 100%);
+            pointer-events: none;
+        }
+    }
+
+    /* Columna derecha – información del curso */
+    .course-info-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 12px 16px 14px 12px;
+        gap: 8px;
+        min-width: 0;
+        justify-content: space-between;
+    }
+}
+
+/* ── BODY GRUPAL (MÁS DE UN INSTRUCTOR) ── */
+.card-body-group {
+    display: flex;
+    flex-direction: row; /* Horizontal split: Left=Text, Right=Photo */
+    flex: 1;
+    position: relative;
+    padding: 0;
+    align-items: stretch;
+    overflow: hidden;
+
+    .group-photo-container {
+        width: 50%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-end;
+        position: relative;
+        z-index: 1;
+
+        .group-photo {
+            width: 100%;
+            height: 100%;
+            min-height: 150px;
+            object-fit: contain;
+            object-position: left bottom;
+            filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.4));
+            margin-bottom: -5px; /* Sink the image slightly so it sits flush to bottom */
+        }
+        
+        /* Viñeta para difuminar si la tarjeta es más chica y el texto se junta */
+        &::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 30px;
+            background: linear-gradient(to left, rgba(0,0,0,0.15) 0%, transparent 100%);
+            pointer-events: none;
+        }
+    }
+
+    .course-info-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 6px;
+        width: 50%;
+        padding: 12px 16px 14px 4px;
+        z-index: 2;
+        text-align: left;
+    }
+
+    .course-title-group {
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.25;
+        margin: 0 0 4px 0;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    .meta-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.72rem;
+        font-weight: 500;
+
+        .meta-item-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.3;
+
+            .meta-icon {
+                width: 12px;
+                height: 12px;
+                margin-top: 1px;
+                flex-shrink: 0;
+                opacity: 0.8;
+            }
+
+            .instructor-names {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+        }
+    }
+
+    .contact-section-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 6px;
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.72rem;
+            text-decoration: none;
+            transition: transform 0.2s, color 0.2s;
+
+            .contact-icon {
+                width: 14px;
+                height: 14px;
+                opacity: 0.85;
+            }
+
+            &:hover {
+                transform: translateX(2px);
+                color: #fff;
+            }
+        }
+    }
+}
+
+/* ── TÍTULO DEL CURSO ── */
+.course-title-new {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* ── META: Duración e Instructor ── */
+.course-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .meta-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 0.72rem;
+        line-height: 1.3;
+
+        .meta-icon {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            opacity: 0.75;
+        }
+
+        span { flex: 1; min-width: 0; }
+    }
+
+    .price-item {
+        .price-highlight {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #fff;
+            background: rgba(255,255,255,0.18);
+            padding: 1px 8px;
+            border-radius: 5px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+    }
+}
+
+/* ── SECCIÓN DE CONTACTO ── */
+.contact-section {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 0.68rem;
+        font-weight: 500;
+        padding: 3px 6px;
+        border-radius: 6px;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        border: 1px solid transparent;
+
+        .contact-icon {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+            opacity: 0.8;
+        }
+
+        span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &.ig:hover {
+            background: rgba(253, 89, 73, 0.2);
+            border-color: rgba(253, 89, 73, 0.35);
+            color: #ffa5a0;
+            transform: translateX(2px);
+        }
+
+        &.mail:hover {
+            background: rgba(72, 202, 228, 0.2);
+            border-color: rgba(72, 202, 228, 0.35);
+            color: #bef0fc;
+            transform: translateX(2px);
+        }
+
+        &.ws:hover {
+            background: rgba(37, 211, 102, 0.2);
+            border-color: rgba(37, 211, 102, 0.35);
+            color: #a5f3bc;
+            transform: translateX(2px);
+        }
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .sphere-item {
+        &.pos-1  { transform: translateX(250px) scale(0.8); }
+        &.pos--1 { transform: translateX(-250px) scale(0.8); }
+        &.pos-2  { transform: translateX(450px) scale(0.5); }
+        &.pos--2 { transform: translateX(-450px) scale(0.5); }
+    }
+
+    .master-grid-container .grid-wrap {
+        grid-template-columns: 1fr;
+        max-width: 620px;
+    }
+}
+
+@media (max-width: 992px) {
+    .feature-carousel-section {
+        .section-title { font-size: 2rem; }
+    }
+
+    .sphere-item {
+        &.pos-0 {
+            transform: scale(1);
+            .sphere-outer { width: 300px; height: 300px; }
+        }
+        &.pos-1, &.pos--1 { display: none; }
+        &.pos-2, &.pos--2 { display: none; }
+    }
+}
+
+@media (max-width: 680px) {
+    .master-grid-container {
+        padding: 1.5rem 0.8rem 2.5rem;
+
+        .grid-wrap {
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+    }
+
+    .card-body-new {
+        flex-direction: column;
+        min-height: unset;
+
+        .instructor-photo-col {
+            width: 100%;
+            height: 160px;
+
+            &::after {
+                background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.25) 100%);
+            }
+        }
+
+        .course-info-col {
+            padding: 12px 14px;
+        }
+    }
+
+    .card-header-new {
+        flex-wrap: wrap;
+
+        .brand-block .brand-logo { height: 30px; }
+    }
+}

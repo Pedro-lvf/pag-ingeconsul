@@ -1,0 +1,269 @@
+.app-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  /* Fondo sólido negro y sin bordes llamativos según la captura */
+  background: #000000;
+  transition: all 0.3s ease;
+  padding: 1rem 0;
+
+  &.scrolled {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    padding: 0.8rem 0;
+    /* Al bajar, aplicamos leve transparencia cristaloide para modernidad si lo prefieres, o lo dejamos negro mate */
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+
+  .brand-logo {
+    height: 78px; /* Tamaño equilibrado según imagen de referencia */
+    max-width: 100%;
+    object-fit: contain;
+
+    /* Responsiveness del Logo en Móviles */
+    @media (max-width: 768px) {
+      height: 48px;
+    }
+  }
+}
+
+/* Caja de búsqueda ultra-limpia */
+.search-box {
+  width: 0;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  right: 180px; /* Posicionamiento claro para no pisar el icono ni el botón */
+  z-index: 5;
+
+  &.active {
+    width: 260px;
+    opacity: 1;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.6rem 1.2rem;
+    background: #000; /* Fondo negro sólido para evitar transparencias raras */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+    box-shadow: none;
+    
+    &:focus {
+      border-color: var(--brand-cyan);
+    }
+    &::placeholder { color: rgba(255, 255, 255, 0.4); }
+  }
+}
+
+@media (max-width: 1200px) {
+    .search-box.active {
+        position: fixed;
+        top: 80px;
+        left: 1rem;
+        right: 1rem;
+        width: auto;
+        background: #000;
+        padding: 1rem;
+        border-radius: 10px;
+    }
+}
+
+/* --- NAVEGACIÓN DESKTOP --- */
+.desktop-nav {
+  display: none; /* Mobile First: Se oculta hasta tablets grandes */
+  
+  @media (min-width: 1024px) {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem; /* Espaciado entre elementos del menú */
+    margin: 0; padding: 0;
+  }
+
+  .nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500; /* Texto regular pero limpio */
+    font-family: var(--font-heading); /* O usa Arial/Inter si la imagen lo requería */
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    position: relative; /* FUNDAMENTAL para el underline */
+    padding: 0.2rem 0; /* Padding mínimo para que la línea de abajo sea visible */
+
+    &:hover {
+      color: rgba(255,255,255,0.7);
+    }
+
+    &.active {
+      color: #fff !important;
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px !important; /* Distancia EXACTA de 2px */
+        left: 0;
+        width: 100%;
+        height: 2.5px; /* Un poco más gruesa para que compense la cercanía */
+        background: var(--brand-gradient);
+        border-radius: 2px;
+        z-index: 10;
+      }
+    }
+  }
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+}
+
+/* Modificación de contenedor de acciones */
+/* --- BLOQUE DE ACCIONES (Derecha) --- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+}
+
+/* Ícono de Búsqueda (Lupa) */
+.icon-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s;
+  padding: 0;
+
+  svg { stroke-width: 2.5; }
+  &:hover { opacity: 0.7; }
+  
+  // Ocultamos en móviles muy pequeños para no solapar el logo
+  @media (max-width: 480px) { display: none; }
+}
+
+/* Idioma (ES v) */
+.lang-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  
+  @media (max-width: 768px) { display: none; } /* Lo pasaremos al Nav en el futuro para mobile */
+}
+
+/* Botón Dorado (CONTÁCTANOS v) */
+.btn-gold {
+  /* Gradiente Sand-Gold extraído visualmente de la muestra */
+  background: linear-gradient(135deg, #deb473 0%, #d4bc8f 50%, #bba162 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(222, 180, 115, 0.4);
+  }
+  
+  /* En móviles se lo colocamos en el Drawer para ahorrar espacio del menú header */
+  @media (max-width: 1023px) { display: none; }
+}
+
+
+/* --- MENÚ MÓVIL (Responsiveness) --- */
+.mobile-toggle {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: none;
+  padding: 0;
+
+  @media (max-width: 1023px) {
+    display: block; /* Muestra hamburguesa en Desktop y iPad */
+  }
+}
+
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  background: rgba(0, 0, 0, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+
+  &.open {
+    max-height: 400px;
+    padding: 1.5rem 0;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 1.2rem;
+
+    a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .text-gold {
+      color: #dfcd97;
+    }
+  }
+}

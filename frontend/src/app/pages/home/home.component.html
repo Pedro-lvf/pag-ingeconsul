@@ -1,0 +1,261 @@
+<main class="home-wrapper">
+  <!-- Hero Carousel -->
+  <section class="hero-carousel">
+    <div class="carousel-container">
+      <div *ngFor="let slide of slides; let i = index" 
+           class="slide" 
+           [class.active]="i === currentSlide">
+        <img [src]="slide.image" [alt]="slide.title" class="slide-img">
+        <div class="slide-content">
+          <h1>{{ slide.title }}</h1>
+          <p>{{ slide.subtitle }}</p>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="nav-arrow prev" (click)="prevSlide()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="nav-arrow next" (click)="nextSlide()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <!-- Indicators -->
+      <div class="carousel-indicators">
+        <span *ngFor="let slide of slides; let i = index" 
+              (click)="goToSlide(i)"
+              [class.active]="i === currentSlide"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenedor Principal con Fondo Gris Platino -->
+  <div class="main-content-area">
+    
+    <!-- Secciones en Fila (1/3 cada una) -->
+    <div class="sections-row">
+      <!-- Sobre Nosotros -->
+      <section class="section-padding custom-margin">
+        <div class="info-container about-box">
+          <div class="section-header-centered">
+            <div class="title-rect">
+              <h2>Sobre Nosotros</h2>
+            </div>
+          </div>
+          <div class="about-content">
+            <p [class.expanded]="showFullAbout">
+              <strong>Inge Consult</strong>, es una firma personal emergente que está enfocada en realizar actividades de Consultoría 4.0, Académica y de Ingeniería (Conceptual, Preliminar, Básica o Detallada), enfocada en actividades Tecnológicas y Educativas de la industria Farmacéutica en general, del Petróleo, Automotriz, Rural, Manufacturera, Transporte, Generación de Energía Eléctrica, Minería, así como cualquier área que sean aplicables.<span *ngIf="showFullAbout"> Dichos expertos con más de 100 años de experiencia en la investigación de incidentes y Accidentes Aéreos, Higiene y Seguridad Industriales General. Trabajamos bajo los más estrictos estándares de calidad técnica y ética profesional para asegurar el éxito de cada proyecto.</span>
+            </p>
+            <a href="javascript:void(0)" class="link-more" (click)="toggleAbout()">
+              {{ showFullAbout ? 'Ver menos...' : 'Ver más...' }}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Misión -->
+      <section class="section-padding custom-margin">
+        <div class="info-container mission-box">
+          <div class="section-header-centered">
+            <div class="title-rect mission-title">
+              <h2>Misión</h2>
+            </div>
+          </div>
+          <div class="mission-content">
+            <p>
+              Satisfacer las necesidades de los diferentes sectores de la industria en general y la educación, con el objetivo de elevar las expectativas de cada una de las personas empresas que nos confían su trabajo y actividades, cumpliendo con las exigencias de códigos, normas y especificaciones nacionales e internacionales.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Visión -->
+      <section class="section-padding custom-margin">
+        <div class="info-container vision-box">
+          <div class="section-header-centered">
+            <div class="title-rect vision-title">
+              <h2>Visión</h2>
+            </div>
+          </div>
+          <div class="vision-content">
+            <p>
+              Ser una firma líder en la consultoría de las actividades académicas y de ingeniería proporcionando soluciones inmediatas a los requerimientos y necesidades de nuestros clientes; cumpliendo sus expectativas, además de brindar servicios y/o productos de alta calidad con tecnología de punta que nos diferencie y nos lleve a mantener el liderado en el mercado local y global en el sector industrial.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Valores -->
+    <section class="section-padding values-section">
+      <div class="valores-box">
+        <!-- Título de la sección -->
+        <div class="section-header-centered">
+          <div class="title-rect valores-title">
+            <h2>Valores</h2>
+          </div>
+        </div>
+
+        <!-- Grid de 4 valores -->
+        <div class="valores-grid">
+
+          <!-- 1. Compromiso -->
+          <div class="value-card">
+            <div class="value-watermark" style="background-image: url('/assets/valor_compromiso.svg')"></div>
+            <div class="value-body">
+              <h4>1. COMPROMISO</h4>
+              <p>Nos comprometemos con el sector y todos los grupos de interés promoviendo un impacto positivo en el ámbito económico, social y medioambiental.</p>
+            </div>
+          </div>
+
+          <!-- 2. Transparencia -->
+          <div class="value-card">
+            <div class="value-watermark" style="background-image: url('/assets/valor_transparencia.svg')"></div>
+            <div class="value-body">
+              <h4>2. TRANSPARENCIA</h4>
+              <p>Promovemos el diálogo abierto y participación transparente en todos los grupos de interés.</p>
+            </div>
+          </div>
+
+          <!-- 3. Pasión -->
+          <div class="value-card">
+            <div class="value-watermark" style="background-image: url('/assets/valor_pasion.svg')"></div>
+            <div class="value-body">
+              <h4>3. PASIÓN</h4>
+              <p>Afrontamos nuevos desafíos y metas ambiciosas, nos gusta anticiparnos, innovar con frescura y orientar la mejora continua y excelencia.</p>
+            </div>
+          </div>
+
+          <!-- 4. Conducta Ética -->
+          <div class="value-card">
+            <div class="value-watermark" style="background-image: url('/assets/valor_etica.svg')"></div>
+            <div class="value-body">
+              <h4>4. CONDUCTA ÉTICA</h4>
+              <p>Actuamos con profesionalidad, solvencia, integridad moral, respeto a las personas y a la legislación vigente.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja de Apoyo y Respaldo -->
+    <section class="support-banner">
+      <div class="support-content">
+        <h2 class="support-title">Te apoyamos y respaldamos</h2>
+        <h3 class="support-subtitle">¡Estamos aquí para crecer contigo!</h3>
+        <div class="support-footer">
+          <button class="btn-support" routerLink="/contact">Contáctanos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nuestro Equipo de Trabajo -->
+    <section class="section-padding team-section">
+      <div class="team-box">
+        <div class="section-header-centered">
+          <div class="title-rect team-title-rect">
+            <h2>Nuestro Equipo de Trabajo</h2>
+          </div>
+        </div>
+
+        <div class="team-container">
+          <!-- Parte 1: Imagen (40%) -->
+          <div class="team-image-col">
+            <div class="image-wrapper">
+              <div class="portrait-container">
+                <img [src]="teamMembers[currentTeamIndex].image" [alt]="teamMembers[currentTeamIndex].name" class="team-portrait">
+              </div>
+              
+              <!-- Navegación Flechas -->
+              <div class="team-nav">
+                <button class="nav-arrow prev" (click)="prevMember()" aria-label="Anterior miembro">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button class="nav-arrow next" (click)="nextMember()" aria-label="Siguiente miembro">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parte 2: Contenido (60%) -->
+          <div class="team-content-col">
+            <div class="profile-card">
+              <h3 class="member-name">{{ teamMembers[currentTeamIndex].name }}</h3>
+              <span class="role-tag">{{ teamMembers[currentTeamIndex].role }}</span>
+              <div class="member-divider"></div>
+              <p class="member-desc">{{ teamMembers[currentTeamIndex].description }}</p>
+              
+              <div class="member-footer">
+                <img src="assets/logo-horizontal.svg" alt="Logo" class="footer-logo">
+                <span class="footer-motto">Compromiso y Excelencia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nuestros Aliados -->
+    <section class="aliados-section section-padding">
+      <div class="aliados-box">
+        <!-- Título -->
+        <div class="section-header-centered">
+          <div class="aliados-title-rect">
+            <h2>Nuestros Aliados</h2>
+          </div>
+        </div>
+        
+        <!-- Contenido (60% / 40%) -->
+        <div class="aliados-container">
+          <div class="aliados-col-left">
+            <ul class="aliados-list">
+              <li>
+                <div class="aliado-icon"><img src="assets/aliado_gs.png" alt="GS Inspecciones"></div>
+                <div class="aliado-text">
+                  <strong>GS Inspecciones NDI, C.A.</strong>
+                  <p>Organización de Mantenimiento Aeronáutico Venezolana (OMAC-N 676), Certificada y Calificada por el Instituto Nacional de Aviación Civil (INAC) y Servicio Especializado en Ensayos No Destructivos.</p>
+                </div>
+              </li>
+              <li>
+                <div class="aliado-icon"><img src="assets/aliado_ceinar.png" alt="CEINAR"></div>
+                <div class="aliado-text">
+                  <strong>Centro de Ingeniería del Estado Aragua (CEINAR).</strong>
+                </div>
+              </li>
+              <li>
+                <div class="aliado-icon"><img src="assets/aliado_selavi.png" alt="Selavi"></div>
+                <div class="aliado-text">
+                  <strong>Selavi Studio, C.A.</strong>
+                  <p>Empresa de desarrollo de Software y Aplicaciones Industriales.</p>
+                </div>
+              </li>
+              <li>
+                <div class="aliado-icon"><img src="assets/aliado_jlp.png" alt="JLP"></div>
+                <div class="aliado-text">
+                  <strong>JLP Mantenimiento General e Industrial, C.A.</strong>
+                  <p>Empresa dedicada al Mantenimiento General y de Instalaciones Industriales.</p>
+                </div>
+              </li>
+              <li>
+                <div class="aliado-icon"><img src="assets/vision_star.svg" alt="Medyn"></div>
+                <div class="aliado-text">
+                  <strong>Medyn, C.A.</strong>
+                  <p>Empresa de Mantenimiento de Equipos Médicos e Insumos.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="aliados-col-right">
+            <!-- Imagen anexa del usuario ocupando el 40% -->
+            <div class="aliados-image-placeholder" style="border: none; background: transparent; padding: 0;">
+              <img src="assets/aliados_main.png" alt="Nuestros Aliados" style="border-radius: 12px; width: 100%; height: auto; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

@@ -1,0 +1,30 @@
+<!-- Opción 1: Telescopio -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="tubeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4a4a8a"/>
+      <stop offset="100%" style="stop-color:#7986cb"/>
+    </linearGradient>
+    <radialGradient id="lensGrad" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#64b5f6"/>
+      <stop offset="100%" style="stop-color:#1565c0"/>
+    </radialGradient>
+  </defs>
+  <!-- Stars -->
+  <circle cx="20" cy="15" r="1.5" fill="#FFD700" opacity="0.9"/>
+  <circle cx="50" cy="8"  r="1.0" fill="#FFD700" opacity="0.9"/>
+  <circle cx="75" cy="18" r="1.2" fill="#FFD700" opacity="0.8"/>
+  <circle cx="88" cy="10" r="0.8" fill="#FFD700" opacity="0.9"/>
+  <circle cx="35" cy="22" r="0.7" fill="#fff"    opacity="0.8"/>
+  <!-- Telescope tube -->
+  <rect x="20" y="42" width="58" height="12" rx="6" fill="url(#tubeGrad)" transform="rotate(-20 50 50)"/>
+  <!-- Eye piece -->
+  <rect x="14" y="52" width="10" height="7"  rx="3" fill="#303f9f" transform="rotate(-20 50 50)"/>
+  <!-- Objective lens -->
+  <ellipse cx="76" cy="38" rx="7" ry="4.5" fill="url(#lensGrad)" transform="rotate(-20 50 50)" opacity="0.95"/>
+  <!-- Tripod -->
+  <line x1="44" y1="62" x2="35" y2="90" stroke="#4a4a8a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="50" y1="62" x2="50" y2="90" stroke="#4a4a8a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="56" y1="62" x2="65" y2="90" stroke="#4a4a8a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="37" y1="80" x2="63" y2="80" stroke="#4a4a8a" stroke-width="1.5" opacity="0.6"/>
+</svg>

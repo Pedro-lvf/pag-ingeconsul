@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <!-- Ocean gradient for horizon -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a78c2;stop-opacity:1"/>
+      <stop offset="60%" style="stop-color:#64b5f6;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#e3f2fd;stop-opacity:1"/>
+    </linearGradient>
+    <!-- Mountain gradient -->
+    <linearGradient id="mountGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#56A86E;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#97C0A3;stop-opacity:1"/>
+    </linearGradient>
+    <!-- Sun/star gradient -->
+    <radialGradient id="sunGrad" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:0"/>
+    </radialGradient>
+    <!-- Telescope body gradient -->
+    <linearGradient id="scopeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a4a8a;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#7986cb;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky background -->
+  <rect x="0" y="0" width="100" height="65" fill="url(#skyGrad)" rx="4" opacity="0.5"/>
+
+  <!-- Stars -->
+  <circle cx="15" cy="12" r="1.2" fill="#FFD700" opacity="0.9"/>
+  <circle cx="35" cy="8"  r="0.8" fill="#FFD700" opacity="0.9"/>
+  <circle cx="60" cy="15" r="1.0" fill="#FFD700" opacity="0.9"/>
+  <circle cx="82" cy="6"  r="1.4" fill="#FFD700" opacity="0.9"/>
+  <circle cx="75" cy="20" r="0.7" fill="#FFD700" opacity="0.9"/>
+
+  <!-- Horizon line -->
+  <line x1="0" y1="62" x2="100" y2="62" stroke="#e3f2fd" stroke-width="0.5" opacity="0.7"/>
+
+  <!-- Mountain / cima -->
+  <polygon points="25,62 50,28 75,62" fill="url(#mountGrad)" opacity="0.95"/>
+  <!-- mountain shadow side -->
+  <polygon points="50,28 75,62 62,62" fill="#3d7a52" opacity="0.4"/>
+  <!-- snow cap -->
+  <polygon points="50,28 43,44 57,44" fill="#fff" opacity="0.85"/>
+
+  <!-- Sun / star above mountain -->
+  <circle cx="80" cy="22" r="10" fill="url(#sunGrad)" opacity="0.8"/>
+  <!-- sun rays -->
+  <line x1="80" y1="10" x2="80" y2="7"  stroke="#FFD700" stroke-width="1.5" opacity="0.7"/>
+  <line x1="80" y1="34" x2="80" y2="37" stroke="#FFD700" stroke-width="1.5" opacity="0.7"/>
+  <line x1="68" y1="22" x2="65" y2="22" stroke="#FFD700" stroke-width="1.5" opacity="0.7"/>
+  <line x1="92" y1="22" x2="95" y2="22" stroke="#FFD700" stroke-width="1.5" opacity="0.7"/>
+  <line x1="72" y1="14" x2="70" y2="12" stroke="#FFD700" stroke-width="1.2" opacity="0.7"/>
+  <line x1="88" y1="30" x2="90" y2="32" stroke="#FFD700" stroke-width="1.2" opacity="0.7"/>
+  <line x1="88" y1="14" x2="90" y2="12" stroke="#FFD700" stroke-width="1.2" opacity="0.7"/>
+  <line x1="72" y1="30" x2="70" y2="32" stroke="#FFD700" stroke-width="1.2" opacity="0.7"/>
+
+  <!-- Telescope (bottom-left) -->
+  <!-- tube -->
+  <rect x="5" y="70" width="45" height="9" rx="4" fill="url(#scopeGrad)" opacity="0.95" transform="rotate(-15, 27, 74)"/>
+  <!-- eyepiece -->
+  <rect x="3" y="73" width="8" height="5" rx="2" fill="#3949ab" opacity="0.95" transform="rotate(-15, 7, 75)"/>
+  <!-- large end -->
+  <ellipse cx="48" cy="69" rx="5" ry="3" fill="#5c6bc0" opacity="0.9" transform="rotate(-15, 48, 69)"/>
+  <!-- tripod legs -->
+  <line x1="22" y1="80" x2="15" y2="98" stroke="#4a4a8a" stroke-width="1.8" opacity="0.8"/>
+  <line x1="28" y1="80" x2="28" y2="98" stroke="#4a4a8a" stroke-width="1.8" opacity="0.8"/>
+  <line x1="34" y1="80" x2="41" y2="98" stroke="#4a4a8a" stroke-width="1.8" opacity="0.8"/>
+  <!-- tripod crossbar -->
+  <line x1="17" y1="90" x2="39" y2="90" stroke="#4a4a8a" stroke-width="1.2" opacity="0.6"/>
+</svg>

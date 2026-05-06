@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="handGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5c842"/>
+      <stop offset="100%" style="stop-color:#e07b2a"/>
+    </linearGradient>
+    <linearGradient id="ropeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e53935"/>
+      <stop offset="50%" style="stop-color:#ff7043"/>
+      <stop offset="100%" style="stop-color:#e53935"/>
+    </linearGradient>
+    <linearGradient id="cuffGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1565c0"/>
+      <stop offset="100%" style="stop-color:#42a5f5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left sleeve/cuff -->
+  <rect x="8" y="52" width="22" height="14" rx="5" fill="url(#cuffGrad)" opacity="0.9"/>
+  <!-- Right sleeve/cuff -->
+  <rect x="70" y="52" width="22" height="14" rx="5" fill="url(#cuffGrad)" opacity="0.9"/>
+
+  <!-- Left hand -->
+  <path d="M28 45 Q36 38 44 45 L44 60 Q36 65 28 60 Z" fill="url(#handGrad)" opacity="0.95"/>
+  <!-- Left fingers -->
+  <rect x="29" y="36" width="5" height="13" rx="3" fill="url(#handGrad)" opacity="0.9"/>
+  <rect x="35" y="33" width="5" height="15" rx="3" fill="url(#handGrad)" opacity="0.9"/>
+  <rect x="41" y="35" width="5" height="13" rx="3" fill="url(#handGrad)" opacity="0.9"/>
+
+  <!-- Right hand -->
+  <path d="M56 45 Q64 38 72 45 L72 60 Q64 65 56 60 Z" fill="url(#handGrad)" opacity="0.95"/>
+  <!-- Right fingers -->
+  <rect x="57" y="36" width="5" height="13" rx="3" fill="url(#handGrad)" opacity="0.9"/>
+  <rect x="63" y="33" width="5" height="15" rx="3" fill="url(#handGrad)" opacity="0.9"/>
+  <rect x="69" y="35" width="5" height="13" rx="3" fill="url(#handGrad)" opacity="0.9"/>
+
+  <!-- Clasped hands in center -->
+  <ellipse cx="50" cy="52" rx="12" ry="9" fill="url(#handGrad)" opacity="0.95"/>
+
+  <!-- Rope / bond across top -->
+  <path d="M5 28 Q25 20 50 25 Q75 20 95 28" stroke="url(#ropeGrad)" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <!-- Rope knot -->
+  <circle cx="50" cy="25" r="5" fill="#e53935" opacity="0.9"/>
+  <circle cx="50" cy="25" r="2.5" fill="#ffcc02" opacity="0.9"/>
+
+  <!-- Stars of trust -->
+  <polygon points="15,15 17,10 19,15 14,12 20,12" fill="#FFD700" opacity="0.9"/>
+  <polygon points="82,15 84,10 86,15 80,12 87,12" fill="#FFD700" opacity="0.9"/>
+
+  <!-- Label area: team silhouettes below -->
+  <ellipse cx="20" cy="82" rx="6" ry="8" fill="#1565c0" opacity="0.5"/>
+  <circle  cx="20" cy="70" r="4"          fill="#1565c0" opacity="0.5"/>
+  <ellipse cx="50" cy="82" rx="6" ry="8" fill="#e53935" opacity="0.5"/>
+  <circle  cx="50" cy="70" r="4"          fill="#e53935" opacity="0.5"/>
+  <ellipse cx="80" cy="82" rx="6" ry="8" fill="#1565c0" opacity="0.5"/>
+  <circle  cx="80" cy="70" r="4"          fill="#1565c0" opacity="0.5"/>
+  <!-- Team rope -->
+  <line x1="8" y1="76" x2="92" y2="76" stroke="url(#ropeGrad)" stroke-width="2.5" stroke-dasharray="4,3" opacity="0.6"/>
+</svg>

@@ -1,0 +1,277 @@
+<div class="progress-bar" [style.width]="readProgress"></div>
+
+  <section class="hero" aria-label="Encabezado del artículo">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker">Aeronáutica · Materiales Compuestos</div>
+      <h1>Métodos de Ensayos No Destructivos en Estructuras Aeronáuticas de<br/><em>Fibra de Carbono</em></h1>
+      <p class="hero-lead">Las estructuras aeronáuticas fabricadas en fibra de carbono exigen estrategias END/NDT distintas a las aplicadas a metales. La anisotropía, los defectos internos y el impacto barely visible demandan combinaciones técnicas, criterios cuantitativos y, cada vez más, métodos no contacto y monitoreo estructural.</p>
+      <div class="hero-meta">
+        <span>Por <strong>&#64;ingeconsult1975</strong></span>
+        <span><strong>26 de marzo, 2026</strong></span>
+        <span>Lectura: <strong>14 min</strong></span>
+        <span>Área: <strong>Mantenimiento Aeronáutico y Materiales Compuestos</strong></span>
+      </div>
+      <div class="hero-tags" aria-label="Etiquetas del artículo">
+        <span class="tag">END / NDT</span><span class="tag">Fibra de carbono</span><span class="tag">CFRP</span><span class="tag">Aeronáutica</span><span class="tag">Ultrasonido</span><span class="tag">Termografía</span><span class="tag">Shearography</span><span class="tag">SHM</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="article-wrap">
+      <article class="article-body" itemscope itemtype="https://schema.org/Article">
+
+        <nav class="toc" aria-label="Tabla de contenido">
+          <div class="toc-title">Contenido del Artículo</div>
+          <ol>
+            <li><a href="#fundamentos">¿Por qué la fibra de carbono exige una estrategia END diferente?</a></li>
+<li><a href="#defectos">Defectos típicos en estructuras aeronáuticas CFRP</a></li>
+<li><a href="#metodos">Métodos END fundamentales para compuestos aeronáuticos</a></li>
+<li><a href="#nocontacto">Métodos no contacto para piezas grandes y delgadas</a></li>
+<li><a href="#hibridas">Estrategias híbridas: cobertura rápida + confirmación cuantitativa</a></li>
+<li><a href="#shm">END cuantitativo y Structural Health Monitoring</a></li>
+<li><a href="#criterios">Marco aeronáutico y criterios de selección de técnica</a></li>
+<li><a href="#referencias">Referencias</a></li>
+<li><a href="#faq">Preguntas frecuentes</a></li>
+          </ol>
+        </nav>
+
+        <section id="fundamentos">
+<h2>¿Por qué la fibra de carbono exige una estrategia END diferente?</h2>
+
+<div class="answer-box">
+  <div class="answer-box-label">Respuesta directa</div>
+  <p>Las estructuras aeronáuticas de <strong>fibra de carbono reforzada con polímero (CFRP)</strong> no pueden inspeccionarse con una sola técnica universal. Los defectos relevantes —delaminaciones, despegues, porosidad, daño por impacto barely visible, grietas de matriz o debilidad de uniones adhesivas— exigen combinar métodos <strong>ultrasónicos, ópticos, térmicos, radiográficos y, en ciertos casos, monitoreo estructural permanente</strong>.</p>
+</div>
+
+<p>La razón es material: el CFRP es anisotrópico, multicapa y muy sensible a defectos internos que pueden no ser visibles externamente. Un componente puede presentar escasa evidencia superficial y, sin embargo, acumular daño subsuperficial relevante para la integridad estructural.</p>
+
+<p>En aeronáutica, esto convierte a los END en parte del aseguramiento de aeronavegabilidad, no solo en una actividad de taller. El desafío técnico consiste en seleccionar la técnica adecuada para el tipo de defecto, la geometría, el acceso, el estado del componente y el objetivo de la inspección: fabricación, mantenimiento, reparación o monitoreo en servicio.</p>
+
+<div class="photo-grid">
+  <figure class="feature-photo">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nondestructive_testing_LGT.jpg" alt="Inspección no destructiva en componente aeronáutico como apoyo visual al artículo" loading="lazy" />
+    <figcaption>Los END en componentes aeronáuticos requieren trazabilidad, repetibilidad y criterio sobre el mecanismo de daño esperado.</figcaption>
+  </figure>
+  <figure class="feature-photo">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_fiber_%28cropped%29.jpg" alt="Fibra de carbono utilizada como apoyo visual para estructuras compuestas aeronáuticas" loading="lazy" />
+    <figcaption>La morfología del material compuesto explica por qué la inspección debe enfocarse en defectos de capa, matriz, adhesión y energía de impacto.</figcaption>
+  </figure>
+</div>
+
+</section>
+<section id="defectos">
+<h2>Defectos típicos en estructuras aeronáuticas CFRP</h2>
+
+<p>En términos de ingeniería de daños, las estructuras CFRP concentran un repertorio de discontinuidades diferente al de las aleaciones metálicas. Las más importantes son las <strong>delaminaciones</strong> entre capas, los <strong>despegues</strong> en uniones adhesivas, la <strong>porosidad</strong> y vacíos de fabricación, la <strong>ondulación de fibras</strong>, el <strong>impacto de baja velocidad</strong> con daño barely visible, y la <strong>microfisuración</strong> de la matriz.</p>
+
+<div class="tech-grid">
+  <div class="tech-card">
+    <span class="tech-card-icon">🧩</span>
+    <h4>Delaminación</h4>
+    <p>Separación entre láminas o capas, frecuentemente crítica porque reduce rigidez y capacidad residual.</p>
+  </div>
+  <div class="tech-card">
+    <span class="tech-card-icon">🔗</span>
+    <h4>Disbond / despegue</h4>
+    <p>Falla de adherencia en uniones o reparaciones, especialmente delicada en estructuras pegadas.</p>
+  </div>
+  <div class="tech-card">
+    <span class="tech-card-icon">🧫</span>
+    <h4>Porosidad y vacíos</h4>
+    <p>Defectos de fabricación que alteran propiedades mecánicas y calidad del laminado.</p>
+  </div>
+  <div class="tech-card">
+    <span class="tech-card-icon">🎯</span>
+    <h4>Impacto barely visible</h4>
+    <p>Daño con poca señal externa pero potencial delaminación o aplastamiento interno de importancia estructural.</p>
+  </div>
+</div>
+
+<p>La consecuencia metodológica es directa: <strong>el defecto guía la técnica</strong>. No tiene sentido exigir a una técnica que resuelva todos los mecanismos de daño con la misma sensibilidad. De ahí que en compuestos aeronáuticos sea normal utilizar secuencias híbridas de inspección.</p>
+
+</section>
+<section id="metodos">
+<h2>Métodos END fundamentales para compuestos aeronáuticos</h2>
+
+<p>Las revisiones recientes y la práctica aeronáutica muestran que el núcleo técnico de END en compuestos sigue girando alrededor del <strong>ultrasonido</strong>, la <strong>termografía</strong>, la <strong>shearography</strong>, los <strong>rayos X / CT</strong>, las <strong>corrientes inducidas especializadas</strong> y, en aplicaciones concretas, la <strong>emisión acústica</strong> y el <strong>SHM</strong>.</p>
+
+<table class="method-table" aria-label="Métodos END para CFRP aeronáutico">
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Qué detecta mejor</th>
+      <th>Ventaja principal</th>
+      <th>Limitación clave</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>UT / PAUT</strong></td>
+      <td>Delaminaciones, pérdida de espesor, defectos internos</td>
+      <td>Alta sensibilidad interna <span class="badge">base</span></td>
+      <td>Acoplamiento, acceso y complejidad geométrica</td>
+    </tr>
+    <tr>
+      <td><strong>Termografía infrarroja</strong></td>
+      <td>Daño cercano a superficie y áreas extensas</td>
+      <td>Rápida y no contacto <span class="badge gold">rápida</span></td>
+      <td>Profundidad limitada y dependencia térmica</td>
+    </tr>
+    <tr>
+      <td><strong>Shearography</strong></td>
+      <td>Despegues, delaminación y daño por carga/estimulación</td>
+      <td>Muy útil en áreas grandes <span class="badge gold">no contacto</span></td>
+      <td>Requiere excitación y control de entorno</td>
+    </tr>
+    <tr>
+      <td><strong>Rayos X / CT</strong></td>
+      <td>Porosidad, inclusiones, geometría interna compleja</td>
+      <td>Visión volumétrica <span class="badge red">3D</span></td>
+      <td>Costo, seguridad radiológica y tamaño de pieza</td>
+    </tr>
+    <tr>
+      <td><strong>Eddy current especializado</strong></td>
+      <td>Detección localizada en CFRP y uniones híbridas</td>
+      <td>Sin contacto mecánico <span class="badge">ECT</span></td>
+      <td>Aplicación más restringida que en metales</td>
+    </tr>
+    <tr>
+      <td><strong>AE / SHM</strong></td>
+      <td>Inicio y evolución de daño bajo carga</td>
+      <td>Monitoreo en servicio <span class="badge red">SHM</span></td>
+      <td>Interpretación compleja y necesidad de arquitectura sensórica</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="mini-table-note">En práctica aeronáutica, el ultrasonido sigue siendo la referencia para caracterización interna, mientras que termografía y shearography ganan valor en cobertura rápida y métodos no contacto.</p>
+
+</section>
+<section id="nocontacto">
+<h2>Métodos no contacto para piezas grandes y delgadas</h2>
+
+<p>Para componentes aeronáuticos grandes, delgados o de geometría compleja, los métodos no contacto están ganando protagonismo. Esto se explica por una necesidad operativa: inspeccionar superficies extensas con rapidez suficiente para fabricación en línea, mantenimiento pesado o control de reparaciones sin depender siempre de barridos lentos punto a punto.</p>
+
+<p>La literatura reciente destaca especialmente la <strong>termografía activa</strong> y la <strong>shearography</strong>, así como combinaciones con visión computacional o técnicas ópticas avanzadas. En piezas de gran escala, estas metodologías permiten una detección rápida de zonas sospechosas que luego pueden ser confirmadas con ultrasonido o técnicas de mayor resolución.</p>
+
+<div class="pullquote">
+  <p>En compuestos aeronáuticos, la estrategia más robusta no suele ser elegir “la mejor técnica”, sino construir una cadena de inspección donde un método rápido localiza y otro método confirma y dimensiona.</p>
+  <cite>— Lógica de inspección híbrida para CFRP</cite>
+</div>
+
+</section>
+<section id="hibridas">
+<h2>Estrategias híbridas: cobertura rápida + confirmación cuantitativa</h2>
+
+<p>Los desarrollos de NASA y otros centros aeronáuticos llevan años reforzando una idea importante: <strong>la combinación de técnicas</strong> suele producir mejores resultados que la dependencia exclusiva de una sola. Un patrón recurrente es usar termografía o shearography para cobertura rápida y ultrasonido para definición de profundidad, orientación o extensión del defecto.</p>
+
+<div class="formula-block" role="img" aria-label="Secuencia híbrida END para CFRP">
+<span class="key">Paso 1</span> → inspección rápida de área amplia (termografía / shearography)
+<span class="key">Paso 2</span> → delimitación de zonas sospechosas
+<span class="key">Paso 3</span> → confirmación y dimensionamiento con ultrasonido
+<span class="key">Paso 4</span> → registro cuantitativo, criterio de aceptación y decisión de mantenimiento o reparación
+</div>
+
+<p>Este enfoque también mejora el costo total de inspección. Usar de entrada una técnica lenta y detallada sobre el 100 % del componente no siempre es eficiente. En cambio, una estrategia escalonada permite aumentar cobertura sin perder rigor técnico.</p>
+
+</section>
+<section id="shm">
+<h2>END cuantitativo y Structural Health Monitoring</h2>
+
+<p>Más allá del hallazgo puntual, el reto moderno es la <strong>evaluación cuantitativa</strong>. No basta con saber que existe daño; hay que estimar localización, extensión, severidad y posible evolución. De allí la relevancia de la <em>Quantitative NDE</em> y del <em>Structural Health Monitoring</em> en compuestos aeronáuticos.</p>
+
+<p>El SHM no reemplaza automáticamente a los END convencionales, pero complementa la vigilancia del componente mediante sensores embebidos o instalados estratégicamente. Su valor es mayor cuando interesa detectar iniciación y crecimiento de daño durante servicio, carga o ensayos estructurales, especialmente en estructuras complejas o de difícil acceso.</p>
+
+<div class="tech-grid">
+  <div class="tech-card">
+    <span class="tech-card-icon">📡</span>
+    <h4>Sensores embebidos</h4>
+    <p>Permiten seguimiento más continuo del comportamiento estructural, con especial utilidad en desarrollo y validación.</p>
+  </div>
+  <div class="tech-card">
+    <span class="tech-card-icon">📈</span>
+    <h4>Cuantificación</h4>
+    <p>Apunta a convertir una señal de inspección en variables técnicas útiles para criterio de mantenimiento y aceptación.</p>
+  </div>
+  <div class="tech-card">
+    <span class="tech-card-icon">🧪</span>
+    <h4>Correlación con ensayo</h4>
+    <p>La interpretación robusta mejora cuando el END se vincula con daño conocido, cupones, paneles o datos de prueba.</p>
+  </div>
+  <div class="tech-card">
+    <span class="tech-card-icon">⚙️</span>
+    <h4>Sostenimiento</h4>
+    <p>Apoya decisiones de mantenimiento, reparación, inspección recurrente y análisis de daño acumulado.</p>
+  </div>
+</div>
+
+</section>
+<section id="criterios">
+<h2>Marco aeronáutico y criterios de selección de técnica</h2>
+
+<p>En el entorno aeronáutico, los END sobre compuestos deben alinearse con requisitos de diseño, fabricación, mantenimiento y aeronavegabilidad continuada. La FAA mantiene vigente la <strong>AC 20-107B</strong> para estructura compuesta, donde se reconoce la necesidad de abordar diseño, fabricación y mantenimiento de materiales reforzados con fibra, incluyendo aspectos relacionados con inspección y continuidad de aeronavegabilidad.</p>
+
+<p>Para seleccionar un método END en CFRP conviene evaluar al menos siete variables: tipo de defecto esperado, profundidad probable, accesibilidad, geometría, tamaño del área, velocidad requerida, y objetivo de la tarea (fabricación, inspección en servicio, verificación de reparación o monitoreo). En campo, esta matriz de decisión es mucho más útil que perseguir una técnica “de moda”.</p>
+
+<div class="note-box">
+  <p><strong>Criterio profesional:</strong> en estructuras aeronáuticas de fibra de carbono, la mejor técnica END es la que ofrece sensibilidad suficiente para el mecanismo de daño relevante dentro del tiempo, acceso y contexto operacional disponibles.</p>
+</div>
+
+</section>
+
+        <section id="referencias">
+          <h2>Referencias</h2>
+<ul class="references-list">
+            <li>Deutz, D. B., Bosch, A. F., Baptista, D. E., Veen, E. S., Platenkamp, D. J., & Jansen, H. P. (2025). <em>Non-contact non-destructive testing methods for large-scale carbon fiber-reinforced polymer aircraft parts</em>. <em>Engineering Proceedings, 90</em>(1), 25. https://doi.org/10.3390/engproc2025090025</li><li>Han, S., Li, Q., Cui, Z., Xiao, P., Miao, Y., & Chen, L. (2024). <em>Non-destructive testing and structural health monitoring technologies for carbon fiber reinforced polymers: A review</em>. <em>Nondestructive Testing and Evaluation, 39</em>(4).</li><li>National Aeronautics and Space Administration. (2002). <em>Efficient nondestructive evaluation of prototype carbon fiber reinforced structures</em>.</li><li>National Aeronautics and Space Administration. (2016a). <em>Quantitative NDE of composite structures at NASA</em>.</li><li>National Aeronautics and Space Administration. (2016b). <em>Research developments in nondestructive evaluation and structural health monitoring for the sustainment of composite aerospace structures at NASA</em>.</li><li>Oliveira, T. L. L., Hadded, M., Mimouni, S., & Schaan, R. B. (2025). <em>The role of non-destructive testing of composite materials for aerospace applications</em>. <em>NDT, 3</em>(1), 3. https://doi.org/10.3390/ndt3010003</li><li>U.S. Federal Aviation Administration. (2009). <em>Advisory Circular AC 20-107B: Composite aircraft structure</em>.</li>
+          </ul>
+        </section>
+
+      </article>
+
+    <section class="author-signature" aria-label="Autor del artículo">
+      <div class="author-signature-box">
+        <p><strong>Artículo realizado por:</strong><br>
+        Ing. José de la Trinidad Segovia Mayorca. Esp.MSc.<br>
+        &#64;jdltsm1975<br>
+        CEO Fundador de Ingeconsult<br>
+        #LoSePorIngeConsult</p>
+      </div>
+    </section>
+
+    </div>
+
+    <section class="faq-section" id="faq" aria-label="Preguntas frecuentes">
+      <div class="faq-inner">
+        <div class="faq-header">FAQ — Preguntas Frecuentes</div>
+        <h2 class="faq-title">Preguntas frecuentes sobre END en estructuras aeronáuticas de fibra de carbono</h2>
+        <details class="faq-item">
+<summary>¿Cuál es el método END más usado en estructuras de fibra de carbono aeronáutica?</summary>
+<p>El <strong>ultrasonido</strong>, especialmente en sus variantes avanzadas, sigue siendo el método de referencia para caracterización interna de delaminaciones y otros defectos dentro del laminado.</p>
+</details><details class="faq-item">
+<summary>¿La termografía reemplaza al ultrasonido en CFRP?</summary>
+<p>No. La termografía es muy valiosa para cobertura rápida y métodos no contacto, pero habitualmente se complementa con ultrasonido u otra técnica para confirmar y dimensionar el defecto.</p>
+</details><details class="faq-item">
+<summary>¿Qué daño es particularmente crítico en compuestos aeronáuticos?</summary>
+<p>La delaminación y el daño por impacto barely visible son especialmente críticos porque pueden existir con poca evidencia superficial y afectar significativamente la integridad residual.</p>
+</details><details class="faq-item">
+<summary>¿Cuándo tiene sentido usar métodos no contacto?</summary>
+<p>Cuando se necesita inspeccionar áreas grandes, delgadas o de acceso complejo con rapidez, como paneles aeronáuticos extensos, zonas de fabricación o controles de mantenimiento con alta cobertura.</p>
+</details><details class="faq-item">
+<summary>¿El SHM sustituye los END tradicionales?</summary>
+<p>No de manera general. El SHM complementa la vigilancia estructural y puede aportar seguimiento continuo, pero en la mayoría de aplicaciones aeronáuticas sigue conviviendo con END convencionales y criterios de inspección formales.</p>
+</details>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-label="Llamada a la acción">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2>¿Necesitas estructurar una estrategia END para compuestos aeronáuticos?</h2>
+          <p>En INGECONSULT apoyamos análisis técnicos, matrices de selección de método, documentación de inspección y contenido especializado en materiales compuestos y mantenimiento aeronáutico.</p>
+        </div>
+        <a href="https://ingeconsult.com/contacto/" class="cta-btn">Consultar con INGECONSULT →</a>
+      </div>
+    </section>
+  </main>

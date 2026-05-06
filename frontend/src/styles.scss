@@ -1,0 +1,138 @@
+/* Inge Consult - Global Styles and Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap');
+
+:root {
+  /* Brand Colors extracted from Logo */
+  --brand-purple: #A826F5;
+  --brand-blue: #5A28F2;
+  --brand-cyan: #0CD3F7;
+  --brand-gradient: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-blue) 40%, var(--brand-cyan) 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #b944ff 0%, #6c3cff 40%, #20e0ff 100%);
+  
+  /* Dark / High-End Theme Colors (As requested: Header/Footer Black) */
+  --bg-dark: #050505;
+  --bg-card: #121214;
+  --bg-card-hover: #1a1a1d;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  
+  /* Borders & UI Elements */
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-focus: rgba(12, 211, 247, 0.4);
+  --glass-bg: rgba(18, 18, 20, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+
+  /* Colores del Área de Trabajo (Inicio) */
+  --bg-platinum: #F4F7F6;
+  --bg-mission: #F8E1D5; /* Melocotón/Naranja suave */
+  --bg-vision: #C8E6C9;  /* Menta/Verde suave */
+  --bg-values: #FFF59D;  /* Oro Arena/Amarillo suave */
+  --bg-dark-blue: #002D62; /* Azul profundo para Avales */
+  --text-dark: #333;
+
+  /* Typography */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Base Reset & Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-platinum); /* Fondo Gris Platino solicitado */
+  color: var(--text-dark);
+  line-height: +1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--brand-cyan);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #fff;
+}
+
+/* Global Utilities & Layout */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem; /* Distancia del borde reducida a 1rem */
+}
+@media (max-width: 1024px) {
+  .container { padding: 0 2rem; }
+}
+@media (max-width: 768px) {
+  .container { padding: 0 1.2rem; }
+}
+
+.text-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  background: var(--brand-gradient);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+}
+
+.btn-primary:hover {
+  background: var(--brand-gradient-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(90, 40, 242, 0.4);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-focus);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  background: var(--bg-card-hover);
+}
+
+/* Glassmorphism Header */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+}

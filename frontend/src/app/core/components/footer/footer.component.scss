@@ -1,0 +1,181 @@
+.footer {
+    background: var(--bg-dark);
+    border-top: 1px solid var(--border-color);
+    padding-top: 2rem;
+    color: #EAEAEA;
+    font-family: var(--font-body);
+
+    .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-bottom: 1.5rem;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.footer-col {
+    .footer-title-box {
+        margin-bottom: 1.5rem;
+        border-bottom: none;
+        display: inline-block;
+        padding-bottom: 0.25rem;
+        position: relative;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2.5px;
+            background: var(--brand-gradient);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            color: var(--text-primary);
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+            text-decoration: none;
+            
+            .logo-text { color: var(--text-primary); }
+            .logo-text-gradient {
+                background: var(--brand-gradient);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+        }
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            margin-bottom: 0.8rem;
+            color: #EAEAEA;
+            font-size: 0.95rem;
+        }
+
+        a {
+            color: #EAEAEA;
+            text-decoration: none;
+            transition: color 0.3s;
+
+            &:hover {
+                color: var(--brand-cyan);
+            }
+        }
+    }
+}
+
+.contact-col {
+    .contact-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 2rem 0;
+        
+        li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+            color: #EAEAEA;
+            font-size: 0.95rem;
+            
+            .contact-icon {
+                flex-shrink: 0;
+                color: #EAEAEA;
+            }
+        }
+    }
+
+    .social-links {
+        display: flex;
+        gap: 1rem;
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            color: #fff;
+            
+            &.wa-icon { background: #25D366; }
+            &.tg-icon { background: #0088cc; }
+            &.fb-icon { background: #1877F2; }
+            &.ig-icon { background: #E4405F; }
+            &.x-icon { background: #000; border: 1px solid rgba(255,255,255,0.3); }
+
+            &:hover {
+                transform: translateY(-3px);
+                opacity: 0.8;
+            }
+        }
+    }
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    gap: 1rem;
+
+    .copyright {
+        font-size: 0.9rem;
+        color: #EAEAEA;
+        text-align: center;
+    }
+
+    .footer-circles {
+        display: flex;
+        gap: 10px;
+
+        @media (min-width: 768px) {
+            position: absolute;
+            right: 0;
+        }
+
+        .circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            
+            &.cyan { background-color: #0CD3F7; }
+            &.purple { background-color: #A826F5; }
+            &.blue { background-color: #5A28F2; }
+            &.light-blue { background-color: #8da4f7; }
+        }
+    }
+}

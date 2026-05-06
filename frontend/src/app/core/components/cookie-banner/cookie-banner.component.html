@@ -1,0 +1,48 @@
+<div class="cookie-overlay" *ngIf="isVisible()">
+  <div class="cookie-banner glass-panel">
+    
+    <div class="banner-content" *ngIf="!showPreferences()">
+      <div class="banner-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="cookie-icon"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path><path d="M11 17v.01"></path><path d="M7 14v.01"></path></svg>
+        <h3>Valoramos su Privacidad e Integridad</h3>
+      </div>
+      <p>Inge Consult utiliza cookies propias y de terceros con finalidades técnicas, analíticas y de marketing para mejorar su experiencia corporativa de navegación en nuestro portal logrando máxima eficiencia. El tratamiento se ampara en nuestra política oficial GDPR y normas ISO.</p>
+      
+      <div class="banner-actions">
+        <button class="btn-primary" (click)="acceptAll()">Aceptar Todo</button>
+        <button class="btn-secondary" (click)="togglePreferences()">Configurador Inteligente</button>
+        <button class="btn-outline" (click)="rejectAll()">Rechazar Cookies</button>
+        <button class="btn-outline" (click)="acceptTechnical()">Cookies Técnicas</button>
+      </div>
+    </div>
+
+    <!-- Ajustes Avanzados Interactivos via Signal() -->
+    <div class="preferences-panel" *ngIf="showPreferences()">
+      <h3>Configuración de Cookies y Rastreadores</h3>
+      <p class="text-xs mb-3">Los perfiles técnicos o esenciales no pueden ser desactivados en virtud de que garantizan el funcionamiento subyacente de la plataforma SSR (ej. Sesión HTTP, Autenticación y Seguridad End-To-End).</p>
+      
+      <div class="pref-list">
+        <div class="pref-item">
+          <span>Técnicas / Esenciales</span>
+          <!-- Elemento bloqueado -->
+          <div class="toggle active disabled"><div class="knob"></div></div>
+        </div>
+        <div class="pref-item">
+          <span>Analíticas y Rendimiento Optativo</span>
+          <!-- Dummy Visual Opt in. Lógica real iría en un forms module en un proyecto gigante -->
+          <div class="toggle active"><div class="knob"></div></div>
+        </div>
+        <div class="pref-item">
+          <span>Marketing B2B Especializado</span>
+          <div class="toggle"><div class="knob"></div></div>
+        </div>
+      </div>
+
+      <div class="banner-actions mt-3">
+        <button class="btn-primary flex-1" (click)="savePreferences()">Guardar e Iniciar Operaciones</button>
+        <button class="btn-outline" (click)="togglePreferences()">Descartar Redefinición</button>
+      </div>
+    </div>
+
+  </div>
+</div>

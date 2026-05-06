@@ -1,0 +1,83 @@
+<div class="admin-wrapper">
+  <!-- Layout Sidebar Independiente -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo-text">INGE</span><span class="logo-text-gradient">CONSULT</span>
+    </div>
+    
+    <nav class="nav-menu">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Panel de Control Central
+      </a>
+      <a routerLink="/admin/leads" routerLinkActive="active" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        Bandeja de Entradas (CRM)
+      </a>
+      <a href="#" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        Edición de Cursos (LMS)
+      </a>
+      <a href="#" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        Artículos, SEO y AEO
+      </a>
+    </nav>
+    
+    <div class="user-profile">
+      <div class="avatar">AD</div>
+      <div class="info">
+        <span class="name">Sys Admin</span>
+        <a routerLink="/" class="logout">Cerrar Sesión (Sanctum)</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Administrable Content Workspace -->
+  <main class="admin-content">
+    <header class="topbar">
+      <h2>Métricas Consolidadas de Desempeño</h2>
+      <div class="date">Última actualización: {{ currentDateTime }}</div>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- Estadísticas Base -->
+      <div class="stat-card glass-panel" *ngFor="let stat of stats">
+        <h4 class="text-muted">{{ stat.label }}</h4>
+        <div class="stat-body">
+          <span class="value">{{ stat.value }}</span>
+          <span class="trend" [class.positive]="stat.positive" [class.negative]="!stat.positive">
+            {{ stat.trend }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-split">
+      <div class="chart-section glass-panel">
+         <h3>Tendencia de Tráfico y Retención SSR</h3>
+         <!-- Mock de Gráfico Vectorial -->
+         <div class="mock-chart">
+            <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+              <path d="M0,180 Q50,140 100,150 T200,90 T300,120 T400,50 T500,40 L500,200 L0,200 Z" fill="rgba(12, 211, 247, 0.1)"></path>
+              <path d="M0,180 Q50,140 100,150 T200,90 T300,120 T400,50 T500,40" fill="none" stroke="var(--brand-cyan)" stroke-width="3"></path>
+            </svg>
+         </div>
+      </div>
+
+      <div class="activity-section glass-panel">
+         <h3>Registro de Actividad</h3>
+         <ul class="activity-list">
+           <li *ngFor="let item of recentActivities">
+              <div class="bullet"></div>
+              <div class="activity-details">
+                <span class="user">{{ item.user }}</span>
+                <span class="action">{{ item.action }}</span>
+                <span class="time">{{ item.time }}</span>
+              </div>
+           </li>
+         </ul>
+      </div>
+    </div>
+  </main>
+</div>

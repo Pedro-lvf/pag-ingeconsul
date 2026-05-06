@@ -1,0 +1,246 @@
+<app-header></app-header>
+
+<main class="page-body">
+    <!-- Sección Diferenciadores: Lo que nos diferencia -->
+    <section class="differentiation-section">
+        <div class="diff-container">
+            <h2 class="diff-header">¡Lo que nos Diferencia!</h2>
+            
+            <div class="arc-wrapper">
+                <!-- Zona Central de Información -->
+                <div class="central-info-box">
+                    <div class="info-card">
+                        <p>{{ differentiators[activeDiffIndex].description }}</p>
+                    </div>
+                </div>
+
+                <!-- Los 7 Elementos del Arco -->
+                <div class="radial-arc">
+                    <div class="arc-item" 
+                         *ngFor="let diff of differentiators; let i = index"
+                         [class.active]="activeDiffIndex === i"
+                         (mouseover)="setDiff(i)"
+                         [style.--i]="i"
+                         [style.--total]="7">
+                        <div class="circle-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path [attr.d]="diff.iconPath"></path>
+                            </svg>
+                        </div>
+                        <span class="diff-label">{{ diff.title }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenedor Principal de Servicios con Degradado -->
+    <div class="services-main-content">
+        <!-- Encabezado de la página de servicios -->
+        <section class="page-intro">
+            <div class="intro-container">
+                <h2>Nuestros Servicios</h2>
+                <p>Seleccione un área de especialidad para conocer nuestro alcance y capacidades técnicas a fondo.</p>
+            </div>
+        </section>
+
+    <!-- Master Grid: Fichas de los Servicios -->
+    <section class="master-grid-container">
+        <div class="grid-wrap">
+            <div class="srv-card" 
+                 *ngFor="let srv of services" 
+                 [class.active]="activeService?.id === srv.id"
+                 (click)="selectService(srv)">
+                
+                <div class="card-img-wrapper">
+                    <img [src]="srv.thumbnailImage" [alt]="srv.shortTitle" class="srv-thumb">
+                    <div class="overlay" *ngIf="activeService?.id === srv.id">
+                        <span>Abierto</span>
+                    </div>
+                </div>
+                
+                <div class="srv-info">
+                    <div class="brand-row">
+                        <span>INGECONSULT</span>
+                    </div>
+                    <h3>{{ srv.shortTitle }}</h3>
+                    <p>{{ srv.cardSummary }}</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail View: Plantilla cargada condicionalmente -->
+    <div id="serviceDetail" class="detail-viewport" *ngIf="activeService">
+        
+        <!-- Si tiene configurado HTML para el titulo principal, asumimos que es un servicio detallado. Si no, mostramos advertencia "proximamente" -->
+        <ng-container *ngIf="activeService.mainTitleHtml; else commingSoonTemplate">
+            <!-- La plantilla CSS del cliente inicia con .stripe -->
+
+
+            <section class="hero">
+                <div class="hbg1"></div><div class="hbg2"></div>
+                <div class="grid-bg"></div>
+                <div class="floats">
+                    <span *ngFor="let mfw of activeService.floatWords" 
+                          [style.top]="mfw.t" 
+                          [style.left]="mfw.l">{{ mfw.w }}</span>
+                </div>
+                <div class="hero-in">
+                    <!-- Líneas eliminadas por solicitud del usuario -->
+                    <div class="svc-badge">
+                        <span class="badge-cat">{{ activeService.badgeCat }}</span>
+                        <span class="badge-norm">{{ activeService.badgeNorms }}</span>
+                    </div>
+                    <h1 [innerHTML]="activeService.mainTitleHtml"></h1>
+                    <p class="hsub" [innerHTML]="activeService.heroSubtitleHtml"></p>
+                    <div class="pills">
+                        <span class="pill" *ngFor="let p of activeService.pills; let i = index" 
+                              [ngClass]="'p'+((i%6)+1)">{{ p }}</span>
+                    </div>
+                    <div class="ctas">
+                        <a href="https://wa.me/584121423225" target="_blank" class="bp">💬 Solicitar consultoría</a>
+                        <a href="mailto:ingeconsult1975&#64;gmail.com" class="bs">✉ ingeconsult1975&#64;gmail.com</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="detail-page-content">
+                
+                <!-- ANSWER BOX -->
+                <div class="aw" *ngIf="activeService.quickAnswer">
+                    <div class="ab">
+                        <div class="al">Respuesta rápida — ¿Qué es este servicio?</div>
+                        <p>{{ activeService.quickAnswer }}</p>
+                    </div>
+                </div>
+
+                <!-- 01 OBJETIVO -->
+                <section class="sec" *ngIf="activeService.objectiveText">
+                    <h2 class="sec-t"><span class="sn">01</span> Objetivo del Servicio</h2>
+                    <p class="obj-box" [innerHTML]="activeService.objectiveText"></p>
+                </section>
+
+                <!-- 02 APLICACIONES -->
+                <section class="sec" *ngIf="activeService.applications?.length">
+                    <h2 class="sec-t"><span class="sn">02</span> Aplicaciones y Alcance</h2>
+                    <div class="app-grid">
+                        <div class="app-card" *ngFor="let app of activeService.applications">
+                            <span class="app-icon">{{ app.icon }}</span>
+                            <div class="app-content">
+                                <div class="app-title">{{ app.title }}</div>
+                                <p class="app-desc">{{ app.desc }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 03 HERRAMIENTAS -->
+                <section class="sec" *ngIf="activeService.techTools?.length">
+                    <h2 class="sec-t"><span class="sn">03</span> Herramientas y Software</h2>
+                    <div class="tag-wrap">
+                        <span class="tech-tag" *ngFor="let tech of activeService.techTools">{{ tech }}</span>
+                    </div>
+                </section>
+
+                <!-- 04 NORMAS -->
+                <section class="sec" *ngIf="activeService.normTags?.length">
+                    <h2 class="sec-t"><span class="sn">04</span> Normas y Estándares Aplicados</h2>
+                    <div class="tag-wrap">
+                        <span class="norm-tag" *ngFor="let norm of activeService.normTags">{{ norm }}</span>
+                    </div>
+                </section>
+
+                <!-- 05 SECTORES -->
+                <section class="sec" *ngIf="activeService.sectors?.length">
+                    <h2 class="sec-t"><span class="sn">05</span> Sectores y Casos de Aplicación</h2>
+                    <div class="uc-grid">
+                        <div class="uc-card" *ngFor="let sec of activeService.sectors">
+                            <div class="uc-hdr">
+                                <span>{{ sec.icon }}</span>
+                                <span class="uc-sector">{{ sec.sector }}</span>
+                            </div>
+                            <ul class="uc-list">
+                                <li *ngFor="let item of sec.items"><b>▸</b> {{ item }}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 06 MODALIDADES -->
+                <section class="sec" *ngIf="activeService.modalities?.length">
+                    <h2 class="sec-t"><span class="sn">06</span> Modalidades de Contratación</h2>
+                    <div class="mod-grid">
+                        <div class="mod-card" *ngFor="let mod of activeService.modalities">
+                            <div class="mod-top">
+                                <span class="mod-icon">{{ mod.icon }}</span>
+                                <span class="mod-badge" [style.background]="mod.color">{{ mod.badge }}</span>
+                            </div>
+                            <div class="mod-title">{{ mod.title }}</div>
+                            <p class="mod-desc">{{ mod.desc }}</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 07 POR QUÉ -->
+                <section class="sec" *ngIf="activeService.whyUsText" style="padding-bottom:52px">
+                    <h2 class="sec-t"><span class="sn">07</span> ¿Por qué INGECONSULT?</h2>
+                    <div class="cl">
+                        <div class="cl-l">El diferencial técnico</div>
+                        <p [innerHTML]="activeService.whyUsText"></p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- INSTRUCTOR -->
+            <div class="instr-bar">
+                <div class="instr-in">
+                    <div class="i-av">
+                        <img src="img/instructors/jose-segovia.png" alt="Ing. José Segovia" class="instr-pic">
+                    </div>
+                    <div>
+                        <div class="i-name">Ing. José de la Trinidad Segovia Mayorca</div>
+                        <div class="i-cred">Fundador y CEO INGECONSULT · Inspector Aeronáutico INAC · ASTM Nivel II NDT · MSc Bioestadística · Auditor Líder ISO · Esp. Logística y Mantenimiento Aeronáutico</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-band">
+                <h2>¿Tus datos y sistemas están generando decisiones o solo ocupando espacio?</h2>
+                <p>Déjanos saber sobre qué problemas te enfrentas, qué pregunta quieres responder y cuándo necesitas los resultados. En breve diseñamos una ruta técnica.</p>
+                <div class="cta-row">
+                    <a href="https://wa.me/584121423225" class="cc pr">💬 WhatsApp +58 412 142 3225</a>
+                    <a href="https://instagram.com/ingeconsult1975" class="cc">📸 &#64;ingeconsult1975</a>
+                    <a href="mailto:ingeconsult1975&#64;gmail.com" class="cc">✉ ingeconsult1975&#64;gmail.com</a>
+                </div>
+                <p class="cta-note">Primera consulta sin costo · Propuesta personalizada · &#64;INGECONSULT1975</p>
+            </div>
+
+            <section class="faq-wrap" id="faq" *ngIf="activeService.faqs?.length">
+                <div class="faq-in">
+                    <h2 class="fqt">Preguntas frecuentes sobre este servicio</h2>
+                    <details class="faq-item" *ngFor="let f of activeService.faqs">
+                        <summary>{{ f.question }}</summary>
+                        <p>{{ f.answer }}</p>
+                    </details>
+                </div>
+            </section>
+        </ng-container>
+
+        <!-- Template para servicios no construidos -->
+        <ng-template #commingSoonTemplate>
+            <div style="padding: 100px 20px; text-align: center; color: white;">
+                <h2 style="font-size: 2rem; margin-bottom: 20px;">{{ activeService.title }}</h2>
+                <p style="color: #999; font-size: 1.1rem;">La ficha técnica de este servicio se encuentra en etapa de edición documental. Pronto estará disponible con todo el nivel de detalle, normativas, y metodologías aplicadas.</p>
+            </div>
+        </ng-template>
+
+        <!-- Cierre y contracción -->
+        <div class="detail-close-bar" (click)="selectService(activeService)">
+            ▲ Cerrar la ficha técnica de {{ activeService.shortTitle }}
+        </div>
+    </div> <!-- end #serviceDetail -->
+</div> <!-- end .services-main-content -->
+</main>

@@ -1,0 +1,99 @@
+<section class="page-header relative overflow-hidden">
+  <div class="blob cyan-blob"></div>
+  <div class="container text-center relative z-10">
+    <h1 class="title">Comunícate o Cotiza un <span class="text-gradient">Proyecto</span></h1>
+    <p class="subtitle">Selecciona tu requerimiento y nuestro equipo de ingenieros auditará el preámbulo a la brevedad.</p>
+  </div>
+</section>
+
+<section class="section-padding relative">
+  <div class="blob purple-blob" style="top: 20%; left: -10%;"></div>
+  <div class="container max-w-lg mx-auto relative z-10">
+    
+    <div class="form-wrapper glass-panel">
+      <!-- Hybrid Switcher -->
+      <div class="form-switch">
+        <button [class.active]="activeForm === 'contact'" (click)="switchForm('contact')">
+          Mensaje Directo
+        </button>
+        <button [class.active]="activeForm === 'quote'" (click)="switchForm('quote')">
+          Presupuesto (Leads Industriales)
+        </button>
+      </div>
+
+      <!-- Reactive Approach Form -->
+      <form class="dynamic-form" (ngSubmit)="submit()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombres y Apellidos *</label>
+            <input type="text" class="input-light" required placeholder="Ej: Juan Pérez">
+          </div>
+          <div class="form-group">
+            <label>Nacionalidad / Región *</label>
+            <input type="text" class="input-light" required placeholder="Ej: Venezuela">
+          </div>
+        </div>
+
+        <!-- Conditional block only for quote -->
+        <div class="form-grid" *ngIf="activeForm === 'quote'">
+          <div class="form-group">
+            <label>Compañía / Razón Social *</label>
+            <input type="text" class="input-light" required placeholder="Empresa S.A.">
+          </div>
+          <div class="form-group">
+            <label>Industria Principal *</label>
+            <input type="text" class="input-light" required placeholder="Ej: Petroquímica, Aeroespacial...">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Correo Electrónico *</label>
+            <input type="email" class="input-light" required placeholder="ingeniero@empresa.com">
+          </div>
+          <div class="form-group">
+            <label>Móvil (Opcional)</label>
+            <input type="tel" class="input-light" placeholder="+58 414...">
+          </div>
+        </div>
+
+        <div class="form-group full-w">
+          <label>Cuerpo del Mensaje o Requerimiento Técnico *</label>
+          <textarea class="input-light" rows="5" required placeholder="Describa a alto nivel las normativas que su empresa solicita para END..."></textarea>
+        </div>
+
+        <!-- Conditional File Upload for complex technical data -->
+        <div class="form-group full-w file-upload-section" *ngIf="activeForm === 'quote'">
+          <label>Adjuntar Planos o Archivos Técnicos (Opcional - Máx 3) <br/> 
+           <span class="text-xs text-muted">Formatos robustos permitidos: PDF, JPG, PNG, Autocad DWG/DXF (Hasta 10MB)</span>
+          </label>
+          <div class="file-drop-area" (click)="fileInput.click()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" class="icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <p>Haz clic para subir archivos desde tu ordenador</p>
+            <input type="file" #fileInput multiple accept=".pdf,.png,.jpg,.jpeg,.dwg,.dxf" style="display:none" (change)="onFileChange($event)">
+          </div>
+
+          <ul class="file-list" *ngIf="uploadedFiles.length > 0">
+            <li *ngFor="let file of uploadedFiles; let i = index">
+              <span class="file-name">{{ file.name }}</span>
+              <button type="button" class="remove-btn" (click)="removeFile(i)">&times;</button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-group full-w checkbox-group mt-2">
+          <input type="checkbox" id="privacy" required>
+          <label for="privacy">Consiento el tratamiento estricto de mis datos bajo la <a routerLink="/legal/privacy" class="text-cyan">Política de Privacidad</a>.</label>
+        </div>
+        
+        <div class="recaptcha-mock">
+           Conexión Segura Autenticada y Certificada
+        </div>
+
+        <button type="submit" class="btn-primary w-full text-center full-w-btn">
+          Enviar Formalmente la Solicitud
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

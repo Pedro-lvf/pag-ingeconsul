@@ -1,0 +1,184 @@
+.admin-login-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-dark); /* Ensure it masks the public layout if routed directly */
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  
+  /* Absolute fill to override the Public Header/Footer without complex layout guarding for now */
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 99999;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+  background: rgba(18, 18, 20, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(12, 211, 247, 0.2);
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(12, 211, 247, 0.1);
+  position: relative;
+  z-index: 10;
+  animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleUp {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.logo-container {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  
+  .logo-text { color: white; }
+  .logo-text-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+  }
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-heading);
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.input-with-icon {
+  position: relative;
+
+  .icon {
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+  }
+
+  .input-light {
+    padding-left: 3.5rem;
+  }
+}
+
+.input-light, .input-otp {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  color: white;
+  font-family: var(--font-body);
+  transition: all 0.3s;
+
+  &:focus {
+    outline: none;
+    border-color: var(--brand-cyan);
+    box-shadow: 0 0 10px rgba(12, 211, 247, 0.2);
+    background: rgba(255,255,255,0.08);
+  }
+}
+
+.input-otp {
+  font-size: 2.5rem;
+  letter-spacing: 0.6rem;
+  font-weight: 700;
+  color: var(--brand-cyan);
+  padding: 1rem;
+}
+
+.secure-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 0.8rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.w-full { width: 100%; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mb-4 { margin-bottom: 2rem; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.85rem; }
+
+.btn-text {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: color 0.3s;
+  padding: 0.5rem;
+
+  &.hover-cyan:hover {
+    color: var(--brand-cyan);
+  }
+}
+
+.blob {
+    position: absolute;
+    filter: blur(100px);
+    opacity: 0.5;
+    z-index: 1;
+    border-radius: 50%;
+    animation: float 20s infinite ease-in-out alternate;
+}
+
+.purple-blob {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(168, 38, 245, 0.3) 0%, rgba(168, 38, 245, 0) 70%);
+}
+
+.cyan-blob {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(12, 211, 247, 0.3) 0%, rgba(12, 211, 247, 0) 70%);
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(50px, 30px) rotate(180deg); }
+    100% { transform: translate(-50px, -30px) rotate(360deg); }
+}

@@ -1,0 +1,53 @@
+<div class="admin-login-layout">
+  <div class="blob purple-blob" style="top: -20%; right: -10%;"></div>
+  <div class="blob cyan-blob" style="bottom: -10%; left: -20%;"></div>
+  
+  <div class="login-card glass-panel" *ngIf="step === 'email'">
+    <div class="logo-container text-center mb-4">
+      <span class="logo-text">INGE</span><span class="logo-text-gradient">CONSULT</span>
+      <p class="text-xs text-muted mt-2">Portal Administrativo Protegido</p>
+    </div>
+    
+    <h2>Acceso Autorizado</h2>
+    <p class="subtitle mb-4">Ingrese su correo corporativo para recibir el código de validación OTP 2FA cifrado.</p>
+
+    <form (submit)="requestOtp($event)" class="login-form">
+      <div class="form-group">
+        <label>Correo Electrónico Corporativo</label>
+        <div class="input-with-icon">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <input type="email" required placeholder="admin@ingeconsult.com" class="input-light">
+        </div>
+      </div>
+      
+      <button type="submit" class="btn-primary w-full mt-2">Autenticar e Iniciar Sesión</button>
+      
+      <div class="secure-badge mt-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>Protegido con Laravel Sanctum & JWT</span>
+      </div>
+    </form>
+  </div>
+
+  <div class="login-card glass-panel" *ngIf="step === 'otp'">
+    <div class="logo-container text-center mb-4">
+      <span class="logo-text">INGE</span><span class="logo-text-gradient">CONSULT</span>
+    </div>
+    
+    <h2>Verificación en 2 Pasos</h2>
+    <p class="subtitle mb-4">Se ha enviado un token criptográfico de 6 dígitos de único uso a <strong>{{ email }}</strong>.</p>
+
+    <form (submit)="verifyOtp($event)" class="login-form">
+      <div class="form-group text-center">
+        <label>Código OTP Numérico</label>
+        <input type="text" required maxlength="6" pattern="[0-9]{6}" autocomplete="off" placeholder="• • • • • •" class="input-otp text-center">
+      </div>
+      
+      <button type="submit" class="btn-primary w-full mt-3">Verificar Token y Acceder</button>
+      
+      <button type="button" class="btn-text mt-3 text-muted text-sm w-full text-center hover-cyan" (click)="step = 'email'">
+        Solicitar nuevo token de acceso
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,253 @@
+<main class="productos-page">
+    <!-- Subsección: Qué nos mueve -->
+    <section class="moving-us-section">
+        <div class="container">
+            <h2 class="section-title">¿Qué nos mueve?</h2>
+            
+            <div class="staircase-container">
+                <div class="stair-item" 
+                     *ngFor="let item of movers; let i = index" 
+                     [style.--i]="i"
+                     [style.margin-right]="(4 - i) * 60 + 'px'"
+                     [class.is-hovered]="item.hovered"
+                     (mouseenter)="item.hovered = true"
+                     (mouseleave)="item.hovered = false">
+                    
+                    <div class="circle-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path [attr.d]="item.icon" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+
+                    <div class="info-content">
+                        <h3 class="stair-label">
+                            <span>{{ item.titleLine1 }}</span><br *ngIf="item.titleLine2">
+                            <span>{{ item.titleLine2 }}</span>
+                        </h3>
+                        <div class="description-box">
+                            <p>{{ item.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenedor Principal de Productos con Degradado Copiado de Servicios -->
+    <div class="products-main-content">
+        <!-- Encabezado de la página de productos (Mismo formato que Qué nos mueve) -->
+        <section class="page-intro">
+            <div class="intro-container">
+                <h2 class="section-title">Nuestros Productos</h2>
+                <p>Seleccione un producto para conocer más detalles.</p>
+            </div>
+        </section>
+
+        <!-- Master Grid: Fichas de los Productos -->
+        <section class="master-grid-container">
+            <div class="grid-wrap">
+                <div class="srv-card" 
+                     *ngFor="let prod of products" 
+                     [class.active]="activeProduct?.id === prod.id"
+                     (click)="selectProduct(prod)">
+                    
+                    <div class="card-img-wrapper">
+                        <img [src]="prod.thumbnailImage" [alt]="prod.shortTitle" class="srv-thumb">
+                        <div class="overlay" *ngIf="activeProduct?.id === prod.id">
+                            <span>Abierto</span>
+                        </div>
+                    </div>
+                    
+                    <div class="srv-info">
+                        <div class="brand-row">
+                            <span>INGECONSULT</span>
+                        </div>
+                        <h3>{{ prod.shortTitle }}</h3>
+                        <p>{{ prod.cardSummary }}</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Detail View: Plantilla cargada condicionalmente -->
+        <div id="productDetail" class="detail-viewport" *ngIf="activeProduct">
+            
+            <ng-container *ngIf="activeProduct.mainTitleHtml; else commingSoonTemplate">
+                <section class="hero">
+                    <div class="hbg1"></div><div class="hbg2"></div>
+                    <div class="grid-bg"></div>
+                    <div class="floats">
+                        <span *ngFor="let mfw of activeProduct.floatWords" 
+                              [style.top]="mfw.t" 
+                              [style.left]="mfw.l">{{ mfw.w }}</span>
+                    </div>
+                    <div class="hero-in">
+                        <div class="svc-badge">
+                            <span class="badge-cat">{{ activeProduct.badgeCat }}</span>
+                            <span class="badge-norm">{{ activeProduct.badgeNorms }}</span>
+                        </div>
+                        <h1 [innerHTML]="activeProduct.mainTitleHtml"></h1>
+                        <p class="hsub" [innerHTML]="activeProduct.heroSubtitleHtml"></p>
+                        <div class="pills">
+                            <span class="pill" *ngFor="let p of activeProduct.pills; let i = index" 
+                                  [ngClass]="'p'+((i%6)+1)">{{ p }}</span>
+                        </div>
+                        <div class="ctas">
+                            <a href="https://wa.me/584121423225" target="_blank" class="bp">💬 Solicitar producto</a>
+                            <a href="mailto:ingeconsult1975@gmail.com" class="bs">✉ ingeconsult1975&#64;gmail.com</a>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="detail-page-content">
+                    
+                    <!-- ANSWER BOX -->
+                    <div class="aw" *ngIf="activeProduct.quickAnswer">
+                        <div class="ab">
+                            <div class="al">Respuesta rápida — ¿Qué es este producto?</div>
+                            <p>{{ activeProduct.quickAnswer }}</p>
+                        </div>
+                    </div>
+
+                    <!-- 01 PROBLEMA QUE RESUELVE -->
+                    <section class="sec" *ngIf="activeProduct.problems?.length">
+                        <h2 class="sec-t"><span class="sn">01</span> El problema que resuelve</h2>
+                        <div class="prob-grid">
+                            <div class="prob-card" *ngFor="let prob of activeProduct.problems">
+                                <span class="prob-icon">{{ prob.icon }}</span>
+                                <p class="prob-text">{{ prob.text }}</p>
+                            </div>
+                        </div>
+                        <div class="cl" style="margin-top:1.2rem" *ngIf="activeProduct.problemRootCause">
+                            <div class="cl-l">La raíz del problema</div>
+                            <p [innerHTML]="activeProduct.problemRootCause"></p>
+                        </div>
+                    </section>
+
+                    <!-- 02 CARACTERISTICAS -->
+                    <section class="sec" *ngIf="activeProduct.features?.length">
+                        <h2 class="sec-t"><span class="sn">02</span> Características del Producto</h2>
+                        <div class="feat-grid">
+                            <div class="feat-card" *ngFor="let feat of activeProduct.features" [style.border-top]="'4px solid ' + feat.color">
+                                <div class="feat-icon">{{ feat.icon }}</div>
+                                <div class="feat-title" [style.color]="feat.color">{{ feat.title }}</div>
+                                <p class="feat-desc">{{ feat.desc }}</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 03 ENTREGABLES -->
+                    <section class="sec" *ngIf="activeProduct.deliverables?.length">
+                        <h2 class="sec-t"><span class="sn">03</span> Qué Recibes — Entregables</h2>
+                        <div class="del-grid">
+                            <div class="del-card" *ngFor="let del of activeProduct.deliverables">
+                                <div class="del-icon">{{ del.icon }}</div>
+                                <div>
+                                    <div class="del-title">{{ del.title }}</div>
+                                    <p class="del-desc">{{ del.desc }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 04 APLICACIONES -->
+                    <section class="sec" *ngIf="activeProduct.sectors?.length">
+                        <h2 class="sec-t"><span class="sn">04</span> Aplicaciones por Área</h2>
+                        <div class="uc-grid">
+                            <div class="uc-card" *ngFor="let sec of activeProduct.sectors">
+                                <div class="uc-hdr">
+                                    <span>{{ sec.icon }}</span>
+                                    <span class="uc-sector">{{ sec.sector }}</span>
+                                </div>
+                                <ul class="uc-list">
+                                    <li *ngFor="let item of sec.items"><b>▸</b> {{ item }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 05 MODALIDADES -->
+                    <section class="sec" *ngIf="activeProduct.modalities?.length">
+                        <h2 class="sec-t"><span class="sn">05</span> Modalidades de Contratación</h2>
+                        <div class="mod-grid">
+                            <div class="mod-card" *ngFor="let mod of activeProduct.modalities">
+                                <div class="mod-top">
+                                    <span class="mod-icon">{{ mod.icon }}</span>
+                                    <span class="mod-badge" [style.background]="mod.color">{{ mod.badge }}</span>
+                                </div>
+                                <div class="mod-title">{{ mod.title }}</div>
+                                <p class="mod-desc">{{ mod.desc }}</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 06 POR QUÉ -->
+                    <section class="sec" *ngIf="activeProduct.whyUsText">
+                        <h2 class="sec-t"><span class="sn">06</span> ¿Por qué INGECONSULT?</h2>
+                        <div class="cl">
+                            <div class="cl-l">El diferencial</div>
+                            <p [innerHTML]="activeProduct.whyUsText"></p>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- CTA SECTION (Moved out for full-width) -->
+                <section class="p-cta-wrap" *ngIf="activeProduct.cta">
+                    <div class="p-cta-card">
+                        <h2 class="p-cta-t">{{ activeProduct.cta.title }}</h2>
+                        <p class="p-cta-d">{{ activeProduct.cta.description }}</p>
+                        
+                        <div class="p-cta-btns">
+                            <a href="https://wa.me/584121423225" target="_blank" class="p-cta-btn">
+                                <span class="btn-ic">💬</span> WhatsApp +58 412 142 3225
+                            </a>
+                            <a href="https://www.instagram.com/ingeconsult1975/" target="_blank" class="p-cta-btn">
+                                <span class="btn-ic">📸</span> &#64;ingeconsult1975
+                            </a>
+                            <a href="mailto:ingeconsult1975@gmail.com" class="p-cta-btn">
+                                <span class="btn-ic">✉️</span> ingeconsult1975&#64;gmail.com
+                            </a>
+                        </div>
+                        
+                        <p class="p-cta-note" *ngIf="activeProduct.cta.note">{{ activeProduct.cta.note }}</p>
+                    </div>
+                </section>
+
+                <!-- FAQ SECTION (Moved out for full-width) -->
+                <section class="faq-wrap" id="faq" *ngIf="activeProduct.faqs?.length">
+                    <div class="faq-in">
+                        <div class="fqk">Preguntas Frecuentes</div>
+                        <h2 class="fqt">Todo sobre este producto INGECONSULT</h2>
+                        <details class="faq-item" *ngFor="let f of activeProduct.faqs">
+                            <summary>{{ f.question }}</summary>
+                            <p>{{ f.answer }}</p>
+                        </details>
+                    </div>
+                </section>
+
+                <div class="cta-band">
+                    <h2>Impulsa tu industria con soluciones verificadas</h2>
+                    <p>Contáctanos para una propuesta ajustada a tus necesidades operativas.</p>
+                    <div class="cta-row">
+                        <a href="https://wa.me/584121423225" class="cc pr">💬 WhatsApp +58 412 142 3225</a>
+                    </div>
+                </div>
+            </ng-container>
+
+            <!-- Template para servicios no construidos -->
+            <ng-template #commingSoonTemplate>
+                <div style="padding: 100px 20px; text-align: center; color: white;">
+                    <h2 style="font-size: 2rem; margin-bottom: 20px;">{{ activeProduct.title }}</h2>
+                    <p style="color: #999; font-size: 1.1rem;">La ficha técnica de este producto se encuentra en etapa de edición. Pronto estará disponible.</p>
+                </div>
+            </ng-template>
+
+            <!-- Cierre -->
+            <div class="detail-close-bar" (click)="selectProduct(activeProduct)">
+                ▲ Cerrar la ficha técnica de {{ activeProduct.shortTitle }}
+            </div>
+        </div> <!-- end #productDetail -->
+    </div> <!-- end .products-main-content -->
+</main>
